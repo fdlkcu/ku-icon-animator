@@ -57,6 +57,7 @@
           <input id="colorHex" type="text" value="#FF3B5C" maxlength="7" class="mono" aria-label="Kode warna" />
         </span>
       </label>
+      <div id="swatches" class="swatches" aria-label="Warna cepat"></div>
       <label class="row">Ukuran <span class="mono" id="sizeVal">70%</span></label>
       <input id="size" type="range" min="30" max="85" value="70" />
       <div id="strokeRow">
@@ -91,6 +92,7 @@
       <!-- Stays visible at the bottom of the panel, even on small screens -->
       <div class="download-bar">
         <button id="download" class="primary">Download MP4</button>
+        <button id="downloadPng" class="ghost" title="Gambar diam, background transparan">Download PNG (gambar diam)</button>
         <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
         <p id="status" class="status" aria-live="polite"></p>
       </div>

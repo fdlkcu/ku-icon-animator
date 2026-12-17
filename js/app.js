@@ -27,6 +27,9 @@ const POPULAR = {
     "hand-pointing", "trophy", "crown", "warning-circle", "info", "play", "speaker-high",
   ],
 };
+// Quick colour buttons. Edit this list to match the client's brand colours.
+const SWATCHES = ["#FFFFFF", "#111111", "#FF3B5C", "#FF7A00", "#FFD400", "#22CC55", "#1E90FF", "#8B5CF6"];
+
 const PAGE = 240; // icons shown before "Tampilkan lebih banyak"
 
 // ---------- State ----------
@@ -263,11 +266,37 @@ async function download() {
 }
 
 // ---------- Wire up controls ----------
+// PNG = the finished icon (end of the animation) on a transparent background.
+// Still images keep transparency fine in CapCut, so no Chroma Key is needed for these.
+async function downloadPng() {
+  if (!prepared) return;
+  const out = document.createElement("canvas");
+  out.width = out.height = VIDEO_SIZE;
+  const restPose = { scale: 1, x: 0, y: 0, rotate: 0, draw: 1 };
+  await renderFrame(out, prepared, restPose, { ...settings(), keyColor: null });
+  const blob = await new Promise((res) => out.toBlob(res, "image/png"));
+  const name = `${state.icon.n}_${state.colors.primary.slice(1).toLowerCase()}.png`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  $("status").textContent = `Selesai: ${name} (PNG transparan, tanpa animasi)`;
+}
+
+function renderSwatches() {
+  $("swatches").innerHTML = SWATCHES.map(
+    (c) =>
+      `<button class="sw${c === state.colors.primary ? " active" : ""}" data-color="${c}" style="background:${c}" title="${c}" aria-label="Warna ${c}"></button>`
+  ).join("");
+}
+
 function setColor(hex) {
   if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
   state.colors.primary = hex.toUpperCase();
   $("color").value = hex.toLowerCase();
   $("colorHex").value = hex.toUpperCase();
+  renderSwatches();
   updateKeyUi();
   drawCurrent();
 }
@@ -341,6 +370,12 @@ $("scrub").oninput = (e) => {
   drawCurrent();
 };
 $("download").onclick = download;
+$("downloadPng").onclick = downloadPng;
+$("swatches").onclick = (e) => {
+  const btn = e.target.closest(".sw");
+  if (btn) setColor(btn.dataset.color);
+};
+renderSwatches();
 
 // ---------- Start ----------
 updateKeyUi();

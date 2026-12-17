@@ -16,6 +16,9 @@ No install, no account, no server. Everything runs in the editor's browser
    (green by default, blue or magenta if the icon itself is green-ish). The colour is also in the file name.
 6. The video is 1024×1024. Scale it down in CapCut, which gives cleaner edges.
 
+**Download PNG** gives a still image of the finished icon (no animation) on a transparent
+background, 1024×1024. CapCut keeps PNG transparency for single images, so no Chroma Key needed.
+
 ## Files
 
 | File | What it does |
@@ -36,6 +39,9 @@ No install, no account, no server. Everything runs in the editor's browser
 **Add or change an animation.** Open `js/presets.js`, copy a block, change `id`, `label` and the
 keyframes. Only use `scale`, `x`, `y`, `rotate` and `draw`. Never add opacity, blur, glow or
 shadow: semi-transparent pixels mix with the green and leave a fringe after Chroma Key.
+
+**Change the quick colour buttons.** Edit the `SWATCHES` list at the top of `js/app.js`
+(for example to the client's brand colours).
 
 **Add icons to "Populer untuk Ads".** Edit the `POPULAR` lists at the top of `js/app.js`
 (use the icon names shown under each icon in the app).

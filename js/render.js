@@ -97,8 +97,12 @@ function buildFrameSvg(prepared, pose, settings) {
 // Draws one frame onto `canvas`. Async because the browser decodes the SVG as an image.
 export async function renderFrame(canvas, prepared, pose, settings) {
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = settings.keyColor;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // keyColor null = transparent background (used for the PNG download).
+  if (settings.keyColor) {
+    ctx.fillStyle = settings.keyColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
   if (pose.scale <= 0) return; // nothing to draw
 
   const img = new Image();

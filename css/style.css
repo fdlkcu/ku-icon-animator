@@ -117,6 +117,9 @@ input[type="search"], input[type="text"], select {
 .color-pair input[type="color"] { width: 36px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: none; padding: 2px; }
 .color-pair input[type="text"] { width: 84px; }
 input[type="range"] { width: 100%; accent-color: var(--accent); }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw { width: 26px; height: 26px; border-radius: 6px; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.sw.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--accent); }
 .warn { margin: 0; padding: 8px; border-radius: 7px; background: #3a2a12; color: #ffcf7a; font-size: 12px; }
 .download-bar {
   position: sticky;
