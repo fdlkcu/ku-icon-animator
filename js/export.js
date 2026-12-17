@@ -10,22 +10,40 @@
 
 import { Muxer, ArrayBufferTarget } from "../vendor/mp4-muxer.mjs";
 
-// H.264 profiles to try, best first. 1024x1024 at up to 60 fps fits level 4.0 (…28).
-const AVC_CODECS = ["avc1.640028", "avc1.4D0028", "avc1.42E028"];
+// H.264 profiles to try, best first. 1024x1024 at up to 60 fps fits level 4.0 (…28);
+// some browsers (Safari) only accept a higher level string (…33 = 5.1), so those are tried too.
+const AVC_CODECS = ["avc1.640028", "avc1.4D0028", "avc1.42E028", "avc1.640033", "avc1.4D0033", "avc1.42E033"];
 const BITRATE = 12_000_000; // high bitrate: keeps the edges between icon and key colour sharp
 
+// Browsers differ in which options they accept, so each codec is tried with
+// the full settings first and then with fewer options (defaults are fine).
+function configVariants(codec, width, height, fps) {
+  return [
+    { codec, width, height, bitrate: BITRATE, framerate: fps, avc: { format: "avc" } },
+    { codec, width, height, bitrate: BITRATE, framerate: fps },
+    { codec, width, height, bitrate: BITRATE },
+    { codec, width, height },
+  ];
+}
+
 async function pickWebCodecsConfig(width, height, fps) {
-  if (!("VideoEncoder" in window)) return null;
+  if (!("VideoEncoder" in window) || !("VideoFrame" in window)) return null;
   for (const codec of AVC_CODECS) {
-    const config = { codec, width, height, bitrate: BITRATE, framerate: fps, avc: { format: "avc" } };
-    try {
-      const { supported } = await VideoEncoder.isConfigSupported(config);
-      if (supported) return config;
-    } catch {
-      /* try the next one */
+    for (const config of configVariants(codec, width, height, fps)) {
+      try {
+        const { supported } = await VideoEncoder.isConfigSupported(config);
+        if (supported) return config;
+      } catch {
+        /* try the next one */
+      }
     }
   }
   return null;
+}
+
+// true if this browser can use the fast encoder. The app warns editors when it can't.
+export async function hasFastEncoder(fps = 30) {
+  return Boolean(await pickWebCodecsConfig(1024, 1024, fps));
 }
 
 // Standard video colour: BT.709, limited ("TV") range, 4:2:0. This is what CapCut and
@@ -128,7 +146,7 @@ async function exportWithFfmpeg({ canvas, frames, fps, drawFrame, onProgress, on
     "-framerate", String(fps), "-i", "f%04d.png",
     "-vf", "scale=out_color_matrix=bt709:out_range=tv",
     "-c:v", "libx264", "-pix_fmt", "yuv420p",
-    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-crf", "14", "-preset", "veryfast",
+    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-crf", "14", "-preset", "ultrafast",
     "-movflags", "+faststart", "out.mp4",
   ]);
   const data = await ff.readFile("out.mp4");
@@ -146,9 +164,15 @@ export async function exportMp4(opts) {
   let method;
   if (config) {
     opts.onStatus("Render…");
-    blob = await exportWithWebCodecs(config, opts);
-    method = "WebCodecs";
-  } else {
+    try {
+      blob = await exportWithWebCodecs(config, opts);
+      method = "WebCodecs";
+    } catch (err) {
+      // The browser said yes but failed while encoding (seen on some Safari versions). Use the backup.
+      console.warn("WebCodecs failed, using ffmpeg.wasm", err);
+    }
+  }
+  if (!blob) {
     blob = await exportWithFfmpeg(opts);
     method = "ffmpeg.wasm";
   }

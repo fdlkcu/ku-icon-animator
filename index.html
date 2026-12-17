@@ -14,6 +14,14 @@
     <a class="help" href="sop.html" target="_blank">SOP 1 halaman</a>
   </header>
 
+  <!-- Shown only when this browser has no fast encoder (see checkEncoder in js/app.js) -->
+  <div id="slowBanner" class="slow-banner" hidden>
+    <b>Browser ini export-nya lambat</b> (bisa 30 detik sampai beberapa menit per ikon).
+    Buka app ini di <b>Google Chrome</b> atau <b>Microsoft Edge</b> biar cuma 1–3 detik.
+    Alamatnya: <code id="slowUrl"></code>
+    <button id="copyUrl" type="button">Copy alamat</button>
+  </div>
+
   <main class="layout">
     <!-- LEFT: icon library -->
     <section class="panel library">

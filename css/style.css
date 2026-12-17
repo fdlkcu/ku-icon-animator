@@ -180,3 +180,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .json-errors ul { margin: 4px 0; padding-left: 18px; }
 .json-errors.bad { background: #3a1620; color: #ffb3c0; }
 .json-errors.good { background: #13301d; color: #9be7b0; }
+
+/* ----- Warning when the browser can only use the slow encoder ----- */
+.slow-banner { margin: 12px 12px 0; padding: 10px 14px; border-radius: 9px; background: #3a2a12; color: #ffdf9e; font-size: 13px; line-height: 1.5; }
+.slow-banner code { background: #0003; padding: 1px 6px; border-radius: 4px; }
+.slow-banner button { margin-left: 8px; border: 0; border-radius: 6px; padding: 4px 10px; background: #ffdf9e; color: #3a2a12; font-weight: 600; cursor: pointer; }
+.slow-banner[hidden] { display: none; }

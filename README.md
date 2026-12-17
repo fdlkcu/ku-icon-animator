@@ -101,7 +101,9 @@ Free GitHub Pages requires the repo to be **public** (the code holds nothing sec
 - H.264 MP4, yuv420p, BT.709 limited range, 12 Mbps, 1024×1024, 24/30/60 fps.
 - Main path: **WebCodecs**, the browser's built-in encoder. Usually 1 to 3 seconds per icon.
 - Backup path: **ffmpeg.wasm** single-thread, used only if the browser has no H.264 WebCodecs
-  encoder. Downloads about 30 MB from jsDelivr the first time. The multi-thread version cannot
+  encoder (or its encoder fails mid-export, seen on some Safari versions). The app shows a yellow
+  "Browser ini export-nya lambat" banner on load when this will happen, and the Mac launcher opens
+  Chrome or Edge when installed for that reason. Downloads about 30 MB from jsDelivr the first time. The multi-thread version cannot
   run on GitHub Pages (it needs server headers Pages can't set).
 - The status line after each export shows render time and which encoder was used.
 

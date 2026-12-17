@@ -8,6 +8,8 @@ import functools
 import http.server
 import os
 import socketserver
+import subprocess
+import sys
 import webbrowser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +33,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass  # keep the window quiet
 
 
+def open_browser(url):
+    """Prefer Chrome or Edge on a Mac: Safari may only have the slow backup encoder."""
+    if sys.platform == "darwin":
+        for app in ("Google Chrome", "Microsoft Edge"):
+            if subprocess.run(["open", "-a", app, url], capture_output=True).returncode == 0:
+                return
+        print("  Tips: export paling cepat di Google Chrome. Buka alamat di atas di Chrome kalau ada.\n")
+    webbrowser.open(url)
+
+
 def main():
     handler = functools.partial(Handler, directory=ROOT)
     for port in range(8000, 8021):
@@ -47,7 +59,7 @@ def main():
     print("  JANGAN tutup jendela ini selama app dipakai.")
     print("  Selesai? Tutup jendela ini saja.\n")
     if os.environ.get("KU_NO_BROWSER") != "1":
-        webbrowser.open(url)
+        open_browser(url)
     with server:
         server.serve_forever()
 

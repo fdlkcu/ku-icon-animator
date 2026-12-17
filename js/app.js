@@ -8,7 +8,7 @@ import { PRESETS, getPreset } from "./presets.js";
 import { poseAt, frameCount } from "./timeline.js";
 import { prepareIcon, renderFrame, VIDEO_SIZE } from "./render.js";
 import { KEY_COLORS, clashes, suggestKey } from "./keycolor.js";
-import { exportMp4 } from "./export.js";
+import { exportMp4, hasFastEncoder } from "./export.js";
 import { validateSpec } from "./validate.js";
 
 // ---------- Popular icons for ads, shown first ----------
@@ -302,6 +302,7 @@ async function download() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
     status.textContent = `Selesai: ${name} · render ${seconds.toFixed(1)} dtk (${method}) · Chroma Key: ${key.label}`;
+    if (method !== "WebCodecs") status.textContent += " · Biar lebih cepat, pakai Chrome atau Edge.";
   } catch (err) {
     console.error(err);
     status.textContent = `Gagal export: ${err.message || err}. Coba pakai Chrome atau Edge terbaru.`;
@@ -426,6 +427,22 @@ $("swatches").onclick = (e) => {
 };
 renderSwatches();
 
+// Warn up front when this browser has to use the slow backup encoder (usually Safari or an old browser).
+async function checkEncoder() {
+  if (params.get("encoder") === "ffmpeg" || (await hasFastEncoder())) return;
+  $("slowBanner").hidden = false;
+  $("slowUrl").textContent = location.href.split("?")[0];
+  $("copyUrl").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("slowUrl").textContent);
+      $("copyUrl").textContent = "Tersalin ✓";
+    } catch {
+      $("copyUrl").textContent = "Blok alamatnya lalu copy";
+    }
+  };
+}
+
 // ---------- Start ----------
+checkEncoder();
 updateKeyUi();
 switchLibrary("lucide").then(() => requestAnimationFrame(tick));
