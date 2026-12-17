@@ -173,6 +173,7 @@ footer{font-size:14px;color:var(--muted)}
     <a href="#pasang">1. Pasang</a>
     <a href="#windows">Windows</a>
     <a href="#mac">Mac</a>
+    <a href="#update">Update</a>
     <a href="#pakai">2. Cara pakai</a>
     <a href="#folder">Folder per klien</a>
     <a href="#capcut">3. Di CapCut</a>
@@ -415,6 +416,33 @@ footer{font-size:14px;color:var(--muted)}
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- ============ UPDATE KE VERSI TERBARU ============ -->
+<section class="band" id="update">
+  <div class="wrap">
+    <h2>Update ke versi terbaru</h2>
+    <p class="lead">Ada fitur baru (misalnya tab <b>Folder</b>)? Cara dapetinnya tergantung cara kamu buka app.</p>
+    <div class="two">
+      <div class="card">
+        <span class="tag">Link online</span>
+        <h3>Cukup refresh</h3>
+        <p>Buka link app-nya, lalu tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac: <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>R</kbd>).</p>
+        <p class="note">Versi baru sudah aktif kalau ada tab <b>Folder</b> dan tombol <b>☆ Simpan</b> di atas preview. Folder dan pengaturan kamu tetap ada.</p>
+      </div>
+      <div class="card">
+        <span class="tag grey">Offline (Windows / Mac)</span>
+        <h3>Download ZIP baru</h3>
+        <ol>
+          <li>Tutup jendela hitam / Terminal app yang lama.</li>
+          <li>Download ZIP terbaru dari GitHub (<b>Code → Download ZIP</b>), sama seperti waktu pasang pertama.</li>
+          <li>Extract, lalu double-click <b>Buka-di-Windows</b> / <b>Buka-di-Mac</b> dari folder yang baru.</li>
+          <li>Folder lama boleh dihapus.</li>
+        </ol>
+        <p class="note">Sudah punya folder klien? Biar aman, klik <b>⤓ Export</b> di tiap folder dulu sebelum update. Biasanya folder tetap ada, karena app tetap kebuka di alamat yang sama (<code>localhost:8000</code>). Kalau alamatnya beda (misalnya <code>localhost:8001</code>), tutup semua jendela app lalu buka lagi, atau Import file backup-nya.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -735,6 +763,7 @@ footer{font-size:14px;color:var(--muted)}
     ["Folder tim belum muncul setelah dipublish admin", "Refresh app (Ctrl+Shift+R / ⌘⇧R). Pakai versi offline? Download ZIP baru dulu."],
     ["File folder ditolak waktu Import", "File-nya bukan file folder dari app ini, atau sudah diedit manual. Minta file aslinya lagi (Export / Kirim ke admin)."],
     ["Warna / ukuran / animasi kok bukan default", "App mengingat pengaturan terakhir. Klik ↺ Reset pengaturan di bawah panel kanan."],
+    ["Nggak ada tab Folder / tampilan masih yang lama", "Kamu masih pakai versi lama. Link online: tekan Ctrl+Shift+R (Mac: ⌘⇧R). Offline: download ZIP baru (lihat bagian Update)."],
     ["Perubahan nggak muncul setelah ngoprek", "Pastikan file sudah disimpan, lalu refresh. Kalau masih sama, tekan Ctrl+Shift+R (Mac: ⌘⇧R)."],
   ];
   document.getElementById("trouble").innerHTML = trouble.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
