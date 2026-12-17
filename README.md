@@ -8,6 +8,14 @@ No install, no account, no server. Everything runs in the editor's browser
 
 ## How editors use it
 
+The illustrated guide for editors (install on Windows/Mac, usage, CapCut, simple tweaks) is
+`docs/panduan.html`, linked as "Panduan lengkap" in the app.
+
+**Run it offline:** download the repo ZIP, extract, then double-click `Buka-di-Windows.bat`
+(Windows, uses built-in PowerShell, nothing to install) or `Buka-di-Mac.command` (Mac, uses
+python3 from Apple's free Command Line Developer Tools). Both start a small local server
+(`tools/server.ps1` / `tools/server.py`) and open the browser. Keep that window open while using the app.
+
 1. Open the link.
 2. Pick an icon (Outline = Lucide, Solid = Phosphor). "★ Populer untuk Ads" shows the common DR callouts.
 3. Pick an animation, colour, size and duration.
@@ -28,6 +36,8 @@ background, 1024×1024. CapCut keeps PNG transparency for single images, so no C
 | File | What it does |
 | --- | --- |
 | `index.html` | The page layout |
+| `docs/panduan.html` | Illustrated editor guide (install, use, CapCut, tweaks). Screenshots in `docs/img/` |
+| `Buka-di-Windows.bat`, `Buka-di-Mac.command` | Double-click launchers for running offline |
 | `sop.html` | One-page editor SOP (Bahasa Indonesia), linked as "Panduan (SOP)" in the app. Prints on one A4 page |
 | `css/style.css` | Styling |
 | `js/app.js` | Connects the buttons and sliders to everything else |

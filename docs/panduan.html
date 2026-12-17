@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Ku Icon Animator</title>
+<meta name="claude:search" content="Panduan bergambar untuk Ku Icon Animator: cara memasang app di Windows dan Mac, cara membuat ikon animasi dan memakainya di CapCut dengan Chroma Key, dan cara mengubah warna, ikon populer serta animasi sendiri. Berisi screenshot app bernomor, ilustrasi jendela Windows dan Mac, dan resep kode yang bisa disalin. Mirip buku manual atau tutorial langkah demi langkah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--muted:light-dark(#5b6270,#a3a9b5);--soft:light-dark(#f4f5f7,#1c1e24);--line:light-dark(#e3e5ea,#2c2f37);--red:#ff3b5c;--redsoft:light-dark(#ffe8ec,#3a1820);--key:#00ff00;--blue:#1e6bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:8px}
+h3{font-size:19px;font-weight:800;margin-bottom:4px}
+p{margin:6px 0}
+a{color:var(--red)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.9em;overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.hero{background:#16181d;color:#fff}
+.hero .lead{color:#c7cbd3}
+.hero h1 span{color:var(--red)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--soft)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--red);color:#fff;outline:none}
+.alt{background:var(--soft)}
+/* annotated screenshot */
+.shot{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px #0006;margin-top:28px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px;border:3px solid #fff;box-shadow:0 3px 10px #0008}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px;margin-top:22px;padding:0;list-style:none;counter-reset:n}
+.legend li{display:flex;gap:10px;align-items:flex-start}
+.legend b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
+/* choice cards */
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.choice{border:2px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.choice.best{border-color:var(--red)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:8px}
+.tag.grey{background:var(--line);color:var(--ink)}
+/* steps */
+.steps{display:grid;gap:18px;margin-top:26px;counter-reset:s}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step .txt::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:19px;margin-bottom:10px}
+.step .vis{display:flex;justify-content:center}
+.note{font-size:14px;color:var(--muted)}
+.warn{background:var(--redsoft);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+@media(max-width:760px){.step{grid-template-columns:1fr}}
+/* mock windows (always light, like the real ones) */
+.win{width:100%;max-width:430px;border-radius:10px;background:#fff;color:#1b1b1b;box-shadow:0 12px 30px #0003;overflow:hidden;font:14px/1.4 "Segoe UI",system-ui,sans-serif;color-scheme:light}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#eef0f3;font-size:12.5px;color:#555}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.body{padding:16px}
+.hl{outline:3px solid var(--red);outline-offset:3px;border-radius:6px;position:relative}
+.hl::after{content:"klik";position:absolute;right:-8px;top:-24px;background:var(--red);color:#fff;font:800 11px "Plus Jakarta Sans",sans-serif;padding:2px 7px;border-radius:5px}
+.hl.dbl::after{content:"double-click"}
+.gh-btn{display:inline-flex;gap:6px;align-items:center;background:#1f883d;color:#fff;font-weight:600;padding:6px 12px;border-radius:6px}
+.menu{border:1px solid #d0d7de;border-radius:8px;margin-top:10px;padding:6px 0;box-shadow:0 8px 20px #0002}
+.menu div{padding:7px 14px}
+.menu .on{background:#f2f4f7}
+.file{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;text-align:center;font-size:12.5px;padding:10px 6px}
+.files{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ico{width:54px;height:60px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;position:relative}
+.ico.zip{background:#f2b500}.ico.bat{background:#3b4252}.ico.cmd{background:#2b2b2b}.ico.dir{background:#f7c948;width:62px;height:48px;border-radius:4px 10px 6px 6px}
+.smart{background:#0f5ab8;color:#fff}
+.smart .body{padding:20px}
+.smart h4{margin:0 0 8px;font-size:20px;font-weight:400}
+.smart .link{color:#fff;text-decoration:underline}
+.smart .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.smart button,.mac button{font:inherit;border:0;padding:6px 16px;border-radius:4px}
+.smart .ghost{background:transparent;color:#fff;border:1px solid #fff}
+.smart .solid{background:#fff;color:#0f5ab8}
+.term{background:#0c0c0c;color:#ccc;font:13px/1.5 "JetBrains Mono",Consolas,monospace}
+.term .body{min-height:120px}
+.term .g{color:#3fdc6b}.term .y{color:#f5d547}
+.mac{border-radius:12px;text-align:center}
+.mac .body{padding:22px}
+.mac .appicon{width:56px;height:56px;margin:0 auto 10px;border-radius:12px;background:linear-gradient(#ffd85c,#f2a900);display:grid;place-items:center;font-size:28px;color:#7a4b00;font-weight:800}
+.mac button{display:block;width:100%;margin-top:8px;background:#e9e9eb;border-radius:7px;padding:7px}
+.mac button.pri{background:#0a84ff;color:#fff}
+.settings{display:grid;grid-template-columns:120px 1fr}
+.settings .side{background:#f1f1f3;padding:10px;font-size:12.5px}
+.settings .side div{padding:5px 8px;border-radius:6px}
+.settings .side .on{background:#0a84ff;color:#fff}
+.settings .main{padding:14px;font-size:13px}
+.settings .main .btn{display:inline-block;background:#e9e9eb;border-radius:6px;padding:4px 12px;margin-top:8px}
+/* capcut flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:26px}
+.flow figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.flow figcaption{margin-top:10px;font-size:15px}
+.flow figcaption b{display:block;font-size:17px}
+.tv{aspect-ratio:16/10;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(160deg,#5d8bd8,#2e3f6e 60%,#1e2440)}
+.tv .person{position:absolute;bottom:0;left:18%;width:34%;height:70%;border-radius:50% 50% 0 0;background:linear-gradient(#e9b48c,#c98d68)}
+.tv .person::before{content:"";position:absolute;left:25%;top:-28%;width:50%;height:42%;border-radius:50%;background:#e9b48c}
+.tv .gs{position:absolute;right:8%;top:12%;width:38%;aspect-ratio:1;border-radius:4px;background:var(--key);display:grid;place-items:center}
+.tv .gs.clear{background:transparent}
+.tv svg{width:66%;height:66%}
+.track{display:grid;gap:5px;margin-top:10px}
+.track div{height:16px;border-radius:4px;font-size:10.5px;color:#fff;padding-left:6px;line-height:16px}
+.slider{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:8px}
+.slider span{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) 62%,var(--line) 62%);position:relative}
+.slider span::after{content:"";position:absolute;left:62%;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--red);transform:translate(-50%,-50%)}
+.sw3{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sw3 div{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
+.sw3 i{width:22px;height:22px;border-radius:5px;display:inline-block;border:1px solid #0002}
+/* recipes */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.recipes{display:grid;gap:18px;margin-top:26px}
+.recipe{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.where{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin:4px 0 10px}
+.ba{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.code{position:relative;border-radius:10px;background:#17191f;color:#e6e6e6;padding:34px 14px 14px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.55;overflow-x:auto;white-space:pre}
+.code .lab{position:absolute;top:8px;left:14px;font:800 11px "Plus Jakarta Sans",sans-serif;padding:2px 8px;border-radius:5px}
+.before .lab{background:#4b4f5a;color:#fff}.after .lab{background:var(--red);color:#fff}
+.code mark{background:#ff3b5c55;color:#fff;border-radius:3px;padding:0 2px}
+.copy{margin-top:8px;font:600 14px "Plus Jakarta Sans",sans-serif;padding:8px 14px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--red)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.rules div{border-radius:12px;padding:14px;background:var(--bg);border:1px solid var(--line)}
+.rules b{display:block;font-size:17px}
+.ok{color:#159a49}.no{color:var(--red)}
+.gh{max-width:520px}
+.gh .path{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#0969da}
+.gh .tools{display:flex;justify-content:space-between;align-items:center;border:1px solid #d0d7de;border-radius:6px 6px 0 0;padding:6px 10px;margin-top:10px;background:#f6f8fa;font-size:12.5px}
+.gh .pencil{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;border:1px solid #d0d7de;background:#fff}
+.gh pre{margin:0;border:1px solid #d0d7de;border-top:0;padding:10px;font-size:12px;background:#fff;overflow-x:auto}
+.gh .commit{float:right;margin-top:10px}
+/* trouble */
+table{width:100%;border-collapse:collapse;margin-top:22px}
+th,td{text-align:left;padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td:first-child{font-weight:700;width:34%}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:600}}
+footer{font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Bikin ikon animasi buat ads, <span>tanpa ribet.</span></h1>
+    <p class="lead">Panduan lengkap Ku Icon Animator: cara pasang di Windows &amp; Mac, cara pakai sampai masuk CapCut, dan cara ngoprek sendiri. Semua pakai gambar, nggak perlu ngerti coding.</p>
+    <div class="shot" id="shot">
+      <img src="img/app.png" alt="Tampilan Ku Icon Animator dengan nomor penjelasan" width="1280" height="760">
+    </div>
+    <ul class="legend" id="legend"></ul>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Bagian panduan">
+  <div class="scroll">
+    <a href="#pasang">1. Pasang</a>
+    <a href="#windows">Windows</a>
+    <a href="#mac">Mac</a>
+    <a href="#pakai">2. Cara pakai</a>
+    <a href="#capcut">3. Di CapCut</a>
+    <a href="#oprek">4. Ngoprek sendiri</a>
+    <a href="#masalah">Kalau ada masalah</a>
+  </div>
+</nav>
+
+<!-- ============ 1. PASANG ============ -->
+<section class="band" id="pasang">
+  <div class="wrap">
+    <h2>1. Buka app-nya: pilih salah satu</h2>
+    <p class="lead">Nggak ada yang perlu di-install dari internet. Pilih cara yang paling cocok buat kamu.</p>
+    <div class="choices">
+      <div class="choice best">
+        <span class="tag">Paling gampang</span>
+        <h3>Pakai link online</h3>
+        <p>Kalau Fadil sudah share link-nya, tinggal buka di <b>Chrome</b> atau <b>Edge</b>. Beres, nggak perlu langkah di bawah.</p>
+        <p class="note">Contoh link: <code>fdlkcu.github.io/ku-icon-animator</code></p>
+      </div>
+      <a class="choice" href="#windows" style="text-decoration:none;color:inherit">
+        <span class="tag grey">Offline</span>
+        <h3>Di komputer Windows</h3>
+        <p>Download sekali, lalu double-click 1 file setiap mau pakai. Sekitar 3 menit.</p>
+      </a>
+      <a class="choice" href="#mac" style="text-decoration:none;color:inherit">
+        <span class="tag grey">Offline</span>
+        <h3>Di Mac</h3>
+        <p>Sama: download sekali, lalu double-click 1 file. Pertama kali ada 1–2 izin dari Mac.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WINDOWS ============ -->
+<section class="band alt" id="windows">
+  <div class="wrap">
+    <h2>Pasang di Windows</h2>
+    <p class="lead">Cukup sekali. Habis itu, setiap mau pakai tinggal ulangi langkah 3.</p>
+    <div class="steps">
+
+      <div class="step">
+        <div class="txt">
+          <h3>Download file-nya</h3>
+          <p>Buka <a href="https://github.com/fdlkcu/ku-icon-animator">github.com/fdlkcu/ku-icon-animator</a>. Klik tombol hijau <b>Code</b>, lalu <b>Download ZIP</b>.</p>
+          <p class="note">File-nya masuk ke folder <b>Downloads</b>.</p>
+        </div>
+        <div class="vis">
+          <div class="win"><div class="bar">github.com/fdlkcu/ku-icon-animator</div>
+            <div class="body">
+              <span class="gh-btn">&lt;&gt; Code ▾</span>
+              <div class="menu"><div>Clone</div><div class="on"><span class="hl">⬇ Download ZIP</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>Keluarkan isi ZIP-nya</h3>
+          <p>Di folder Downloads, <b>klik kanan</b> file <code>ku-icon-animator-main.zip</code>, lalu pilih <b>Extract All…</b> → <b>Extract</b>.</p>
+          <p class="note">Bahasa Indonesia: <b>Ekstrak Semua…</b>. Kalau mau, pindahkan folder hasilnya ke Desktop biar gampang dicari.</p>
+          <div class="warn">Jangan double-click file dari dalam ZIP langsung. Harus di-extract dulu.</div>
+        </div>
+        <div class="vis">
+          <div class="win"><div class="bar">📁 Downloads</div>
+            <div class="body files">
+              <div class="file"><div class="ico zip">ZIP</div>ku-icon-animator-main.zip</div>
+              <div class="menu" style="margin-top:0;align-self:center;min-width:170px"><div>Open</div><div class="on"><span class="hl">Extract All…</span></div><div>Copy</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>Double-click <code>Buka-di-Windows</code></h3>
+          <p>Buka folder hasil extract. Cari file <b>Buka-di-Windows</b> (ikonnya roda gigi), lalu <b>double-click</b>.</p>
+          <p class="note">Mulai hari kedua, cukup langkah ini aja.</p>
+        </div>
+        <div class="vis">
+          <div class="win"><div class="bar">📁 ku-icon-animator-main</div>
+            <div class="body files">
+              <div class="file"><div class="ico dir"></div>css</div>
+              <div class="file"><div class="ico dir"></div>icons</div>
+              <div class="file"><span class="hl dbl"><div class="ico bat">⚙</div></span>Buka-di-Windows</div>
+              <div class="file"><div class="ico cmd">⌘</div>Buka-di-Mac</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>Muncul layar biru? Itu normal</h3>
+          <p>Windows cuma hati-hati sama file baru. Klik <b>More info</b>, lalu <b>Run anyway</b>.</p>
+          <p class="note">Bahasa Indonesia: <b>Info selengkapnya</b> → <b>Tetap jalankan</b>. Cukup sekali, nggak akan muncul lagi.</p>
+        </div>
+        <div class="vis">
+          <div class="win smart"><div class="body">
+            <h4>Windows protected your PC</h4>
+            <p style="font-size:13px">Microsoft Defender SmartScreen prevented an unrecognized app from starting…</p>
+            <p><span class="hl link">More info</span></p>
+            <div class="row"><button class="solid"><span class="hl">Run anyway</span></button><button class="ghost">Don't run</button></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>App langsung kebuka di browser</h3>
+          <p>Ada <b>jendela hitam</b> kecil yang muncul, dan Chrome/Edge otomatis membuka app-nya.</p>
+          <div class="warn"><b>Jangan tutup jendela hitamnya</b> selama app dipakai. Kalau sudah selesai, baru tutup.</div>
+          <p class="note">Kalau browser nggak kebuka sendiri, ketik <code>localhost:8000</code> di Chrome.</p>
+        </div>
+        <div class="vis">
+          <div class="win term"><div class="bar" style="background:#1f1f1f;color:#bbb">Ku Icon Animator - JANGAN tutup jendela ini</div>
+            <div class="body">
+              <div class="g">Ku Icon Animator sudah jalan di http://localhost:8000/</div>
+              <div class="y">JANGAN tutup jendela ini selama app dipakai.</div>
+              <div>Selesai? Tutup jendela ini saja.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAC ============ -->
+<section class="band" id="mac">
+  <div class="wrap">
+    <h2>Pasang di Mac</h2>
+    <p class="lead">Cukup sekali. Habis itu, setiap mau pakai tinggal double-click <code>Buka-di-Mac</code>.</p>
+    <div class="steps" style="counter-reset:s">
+
+      <div class="step">
+        <div class="txt">
+          <h3>Download file-nya</h3>
+          <p>Buka <a href="https://github.com/fdlkcu/ku-icon-animator">github.com/fdlkcu/ku-icon-animator</a>, klik <b>Code</b> → <b>Download ZIP</b>.</p>
+          <p class="note">Safari biasanya langsung membuka ZIP-nya jadi folder <b>ku-icon-animator-main</b> di Downloads. Kalau masih berbentuk ZIP, double-click ZIP-nya.</p>
+        </div>
+        <div class="vis">
+          <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span> github.com/fdlkcu/ku-icon-animator</div>
+            <div class="body"><span class="gh-btn">&lt;&gt; Code ▾</span>
+              <div class="menu"><div>Clone</div><div class="on"><span class="hl">⬇ Download ZIP</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>Double-click <code>Buka-di-Mac</code></h3>
+          <p>Buka folder <b>ku-icon-animator-main</b>, lalu double-click <b>Buka-di-Mac</b>.</p>
+        </div>
+        <div class="vis">
+          <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span> ku-icon-animator-main</div>
+            <div class="body files">
+              <div class="file"><div class="ico dir"></div>css</div>
+              <div class="file"><div class="ico dir"></div>icons</div>
+              <div class="file"><div class="ico bat">⚙</div>Buka-di-Windows</div>
+              <div class="file"><span class="hl dbl"><div class="ico cmd">⌘</div></span>Buka-di-Mac</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>Mac bilang "tidak bisa dibuka"? Kasih izin sekali</h3>
+          <p>Klik <b>Done</b>. Lalu buka <b>System Settings</b> → <b>Privacy &amp; Security</b>, scroll ke bawah, klik <b>Open Anyway</b>, masukkan password Mac.</p>
+          <p>Double-click <b>Buka-di-Mac</b> lagi, lalu pilih <b>Open</b>.</p>
+          <p class="note">Ini karena file-nya bukan dari App Store. Cukup sekali.</p>
+        </div>
+        <div class="vis" style="flex-direction:column;align-items:center;gap:14px">
+          <div class="win mac" style="max-width:280px"><div class="body">
+            <div class="appicon">!</div>
+            <b>"Buka-di-Mac" Not Opened</b>
+            <p style="font-size:12.5px;color:#555">Apple could not verify "Buka-di-Mac" is free of malware…</p>
+            <button class="pri"><span class="hl">Done</span></button><button>Move to Trash</button>
+          </div></div>
+          <div class="win" style="max-width:430px"><div class="bar"><span class="dots"><i></i><i></i><i></i></span> System Settings</div>
+            <div class="settings">
+              <div class="side"><div>General</div><div>Appearance</div><div class="on">Privacy &amp; Security</div></div>
+              <div class="main"><b>Security</b><p style="font-size:12px;margin:6px 0">"Buka-di-Mac" was blocked to protect your Mac.</p><span class="btn hl">Open Anyway</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>Pertama kali: install "Developer Tools"</h3>
+          <p>Kalau muncul jendela minta install <b>command line developer tools</b>, klik <b>Install</b> dan tunggu sampai selesai (sekitar 5–10 menit, gratis dari Apple).</p>
+          <p>Setelah selesai, double-click <b>Buka-di-Mac</b> lagi.</p>
+          <p class="note">Kalau jendela ini nggak muncul, berarti Mac kamu sudah punya. Lanjut aja.</p>
+        </div>
+        <div class="vis">
+          <div class="win mac" style="max-width:340px"><div class="body">
+            <div class="appicon" style="background:linear-gradient(#7fb4ff,#2f6bff);color:#fff">⚒</div>
+            <p style="font-size:13px">The "python3" command requires the command line developer tools. Would you like to install the tools now?</p>
+            <button class="pri"><span class="hl">Install</span></button><button>Cancel</button>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <h3>App kebuka di browser</h3>
+          <p>Muncul jendela <b>Terminal</b>, dan browser otomatis membuka app-nya.</p>
+          <div class="warn"><b>Jangan tutup jendela Terminal</b> selama app dipakai.</div>
+          <p class="note">Kalau yang kebuka Safari, copy alamatnya (<code>localhost:8000</code>) lalu buka di <b>Chrome</b>. Hasilnya lebih cepat.</p>
+        </div>
+        <div class="vis">
+          <div class="win term"><div class="bar" style="background:#2a2a2a;color:#bbb"><span class="dots"><i></i><i></i><i></i></span> Terminal</div>
+            <div class="body">
+              <div class="g">Ku Icon Animator sudah jalan di http://localhost:8000/</div>
+              <div class="y">JANGAN tutup jendela ini selama app dipakai.</div>
+              <div>Selesai? Tutup jendela ini saja.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. CARA PAKAI ============ -->
+<section class="band alt" id="pakai">
+  <div class="wrap">
+    <h2>2. Bikin ikon dalam 4 klik</h2>
+    <p class="lead">Lihat nomor di gambar paling atas. Ini urutannya:</p>
+    <div class="steps" style="counter-reset:s">
+      <div class="step">
+        <div class="txt"><h3>Pilih ikon</h3>
+          <p>Tab <b>Outline</b> = ikon garis. Tab <b>Solid</b> = ikon padat. Cari pakai <b>bahasa Inggris</b>: <code>check</code>, <code>arrow</code>, <code>star</code>, <code>gift</code>.</p>
+          <p class="note">Bingung? Buka daftar <b>★ Populer untuk Ads</b>. Isinya ikon yang paling sering dipakai di DR ads.</p></div>
+        <div class="vis"><div class="sw3"><div>check</div><div>arrow-right</div><div>star</div><div>gift</div><div>shopping-cart</div></div></div>
+      </div>
+      <div class="step">
+        <div class="txt"><h3>Pilih animasi</h3>
+          <p>Klik salah satu kotak animasi. Preview di tengah langsung berubah.</p>
+          <p class="note"><b>Gambar</b> dan <b>Pop + Gambar</b> cuma bisa untuk ikon Outline (tombolnya jadi abu-abu kalau ikonnya Solid).</p></div>
+        <div class="vis"><div class="sw3"><div>Pop</div><div>Gambar</div><div>Pop + Gambar</div><div>Bounce</div><div>Pulse</div><div>Shake</div><div>Slide In</div><div>Spin In</div></div></div>
+      </div>
+      <div class="step">
+        <div class="txt"><h3>Atur warna &amp; ukuran</h3>
+          <p>Klik kotak warna cepat, atau ketik kode warna brand (contoh <code>#FF3B5C</code>). Geser <b>Ukuran</b> dan <b>Panjang klip</b> sesuai kebutuhan.</p></div>
+        <div class="vis"><div style="width:100%;max-width:360px">
+          <div class="sw3"><i style="background:#fff;width:30px;height:30px;border-radius:7px;border:1px solid #0003"></i><i style="background:#111;width:30px;height:30px;border-radius:7px"></i><i style="background:#ff3b5c;width:30px;height:30px;border-radius:7px;outline:3px solid var(--ink);outline-offset:2px"></i><i style="background:#ff7a00;width:30px;height:30px;border-radius:7px"></i><i style="background:#ffd400;width:30px;height:30px;border-radius:7px"></i><i style="background:#1e90ff;width:30px;height:30px;border-radius:7px"></i></div>
+          <div class="slider">Ukuran <span></span></div>
+          <div class="slider">Panjang klip <span></span></div>
+        </div></div>
+      </div>
+      <div class="step">
+        <div class="txt"><h3>Download MP4</h3>
+          <p>Klik tombol merah <b>Download MP4</b>. Tunggu sampai muncul tulisan <b>Selesai</b> (biasanya 1–3 detik).</p>
+          <p class="note">Butuh gambar diam saja? Klik <b>Download PNG</b>. Background-nya transparan, jadi nggak perlu Chroma Key.</p></div>
+        <div class="vis"><div style="width:100%;max-width:320px">
+          <div style="background:var(--red);color:#fff;font-weight:800;text-align:center;padding:14px;border-radius:10px">Download MP4</div>
+          <div style="border:1px solid var(--line);text-align:center;padding:10px;border-radius:10px;margin-top:8px">Download PNG (gambar diam)</div>
+          <p class="note mono" style="font-size:13px">Selesai: circle-check_pop-draw_hijau.mp4</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>Ikon nggak ada di library? Minta Claude</h3>
+        <p>Buka Claude Project <b>"Ku Icon Animator"</b> dan tulis ikon yang kamu mau, misalnya <i>"ikon dompet kuning, animasi bounce"</i>. Copy JSON dari Claude, buka tab <b>Tempel JSON</b>, paste, lalu klik <b>Pakai JSON</b>.</p>
+        <img src="img/paste.png" alt="Tab Tempel JSON dengan ikon dompet kuning" style="border-radius:10px;margin-top:12px;border:1px solid var(--line)" loading="lazy">
+        <p class="note">Ditolak? Copy pesan merahnya ke Claude dan minta diperbaiki.</p>
+      </div>
+      <div class="card">
+        <h3>Ikon warna hijau? Background otomatis ganti</h3>
+        <p>Kalau ikonnya hijau, background hijau bakal ikut "makan" ikonnya di CapCut. App otomatis ganti background ke <b>biru</b>. Lihat kotak di bawah preview: warna itu yang dipilih di CapCut.</p>
+        <img src="img/key-blue.png" alt="Ikon jempol hijau di atas background biru" style="border-radius:10px;margin-top:12px;border:1px solid var(--line)" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CAPCUT ============ -->
+<section class="band" id="capcut">
+  <div class="wrap">
+    <h2>3. Masukkan ke CapCut</h2>
+    <p class="lead">Background hijau dihapus pakai fitur <b>Chroma Key</b>. Nama menunya bisa sedikit beda di versi CapCut kamu.</p>
+    <div class="flow">
+      <figure>
+        <div class="tv"><div class="person"></div><div class="gs"><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 2.5 2.5L16 9"/></svg></div></div>
+        <div class="track"><div style="background:#3fbf3f;width:40%;margin-left:45%">ikon.mp4</div><div style="background:#5a6b8c">video utama</div></div>
+        <figcaption><b>1. Taruh sebagai overlay</b>Drag MP4-nya ke track di <b>atas</b> video utama.</figcaption>
+      </figure>
+      <figure>
+        <div class="card" style="padding:12px">
+          <div style="font-weight:800">Remove BG</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span>Chroma Key</span><span style="background:var(--key);width:26px;height:26px;border-radius:6px;outline:3px solid var(--red);outline-offset:2px"></span></div>
+          <div class="slider">Intensity <span></span></div>
+          <div class="slider">Shadow <span style="background:linear-gradient(90deg,var(--red) 20%,var(--line) 20%)"></span></div>
+        </div>
+        <figcaption><b>2. Chroma Key → pipet</b>Pilih klipnya, buka <b>Remove BG → Chroma Key</b>, klik pipet, lalu klik background hijau.</figcaption>
+      </figure>
+      <figure>
+        <div class="tv"><div class="person"></div><div class="gs clear"><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 2.5 2.5L16 9"/></svg></div></div>
+        <figcaption><b>3. Atur Intensity</b>Naikkan sampai background hilang. Kalau tepi ikon ikut kemakan, turunkan sedikit. Lalu <b>kecilkan</b> ikonnya, jangan diperbesar.</figcaption>
+      </figure>
+    </div>
+    <h3 style="margin-top:30px">Warna yang dipilih ada di nama file</h3>
+    <div class="sw3">
+      <div><i style="background:#00ff00"></i>…<code>_hijau.mp4</code> → klik hijau</div>
+      <div><i style="background:#0000ff"></i>…<code>_biru.mp4</code> → klik biru</div>
+      <div><i style="background:#ff00ff"></i>…<code>_magenta.mp4</code> → klik magenta</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. OPREK ============ -->
+<section class="band alt" id="oprek">
+  <div class="wrap">
+    <h2>4. Mau ngoprek sendiri? Bisa</h2>
+    <p class="lead">Semua pengaturan ada di file teks biasa. Ubah satu baris, simpan, lalu refresh browser. Ada dua cara:</p>
+    <div class="two">
+      <div class="card">
+        <span class="tag grey">Aman, cuma di komputer kamu</span>
+        <h3>Coba-coba di folder hasil download</h3>
+        <ol>
+          <li>Buka folder <b>ku-icon-animator-main</b>.</li>
+          <li><b>Windows:</b> klik kanan file → <b>Open with</b> → <b>Notepad</b>.<br><b>Mac:</b> klik kanan file → <b>Open With</b> → <b>TextEdit</b>.</li>
+          <li>Ubah, lalu simpan (<b>Ctrl+S</b> / <b>⌘S</b>).</li>
+          <li>Refresh browser (<b>F5</b> / <b>⌘R</b>).</li>
+        </ol>
+        <p class="note">Rusak? Tekan <b>Ctrl+Z</b> / <b>⌘Z</b> di Notepad/TextEdit lalu simpan lagi. Atau download ZIP baru, beres.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Untuk semua orang</span>
+        <h3>Ubah langsung di GitHub</h3>
+        <p>Buka file-nya di github.com, klik ikon <b>pensil ✎</b>, ubah, lalu klik <b>Commit changes</b>. Link online ikut ter-update sekitar 1 menit kemudian.</p>
+        <div class="win gh" style="margin-top:12px"><div class="bar">github.com/fdlkcu/ku-icon-animator</div>
+          <div class="body">
+            <span class="path">ku-icon-animator / js / app.js</span>
+            <div class="tools"><span>350 lines</span><span class="pencil hl">✎</span></div>
+            <pre>const SWATCHES = ["#FFFFFF", "#111111", …];</pre>
+            <span class="gh-btn commit hl" style="margin-top:14px">Commit changes…</span>
+            <div style="clear:both"></div>
+          </div>
+        </div>
+        <p class="note">Perlu izin edit dari Fadil. Kalau pakai versi offline, download ZIP baru buat dapat perubahan terbaru.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">Aturan main biar nggak rusak</h3>
+    <div class="rules">
+      <div><b class="ok">✓ Ubah angka &amp; teks</b>Yang ada di dalam tanda kutip <code>"…"</code> atau angka.</div>
+      <div><b class="ok">✓ Satu perubahan, cek dulu</b>Simpan, refresh, lihat hasilnya. Baru ubah yang lain.</div>
+      <div><b class="no">✗ Jangan hapus koma &amp; kurung</b>Tanda <code>,</code> <code>[ ]</code> <code>{ }</code> harus tetap lengkap.</div>
+      <div><b class="no">✗ Jangan tambah transparansi</b>Opacity, blur, glow, shadow bikin tepi jelek di Chroma Key.</div>
+    </div>
+
+    <h3 style="margin-top:34px">Resep siap pakai</h3>
+    <div class="recipes" id="recipes"></div>
+  </div>
+</section>
+
+<!-- ============ MASALAH ============ -->
+<section class="band" id="masalah">
+  <div class="wrap">
+    <h2>Kalau ada masalah</h2>
+    <table class="stack">
+      <thead><tr><th>Masalahnya</th><th>Coba ini</th></tr></thead>
+      <tbody id="trouble"></tbody>
+    </table>
+    <footer style="margin-top:28px">Masih bingung atau mau request animasi baru? Hubungi Fadil. · Ikon: Lucide (ISC) &amp; Phosphor (MIT).</footer>
+  </div>
+</section>
+
+<script>
+{
+  // Numbered pins on the app screenshot: [x%, y%, title, explanation]
+  const pins = [
+    [6, 13, "Jenis ikon", "Outline (garis), Solid (padat), atau Tempel JSON dari Claude."],
+    [6, 19.5, "Cari ikon", "Ketik dalam bahasa Inggris: check, arrow, star."],
+    [10.5, 31, "Pilih ikon", "Klik salah satu ikon. Yang dipilih ada garis merahnya."],
+    [32.5, 13, "Preview", "Persis seperti hasil download."],
+    [75, 13, "Animasi", "Klik untuk ganti gerakan."],
+    [75, 70, "Warna", "Klik kotak warna, atau ketik kode warna."],
+    [75, 81, "Download", "MP4 untuk animasi, PNG untuk gambar diam."],
+    [30, 88, "Warna Chroma Key", "Warna yang harus dipilih di CapCut."],
+  ];
+  document.getElementById("shot").insertAdjacentHTML("beforeend",
+    pins.map((p, i) => `<span class="pin" style="left:${p[0]}%;top:${p[1]}%">${i + 1}</span>`).join(""));
+  document.getElementById("legend").innerHTML =
+    pins.map((p, i) => `<li><b class="n">${i + 1}</b><span><b>${p[2]}</b><br><span style="color:#c7cbd3">${p[3]}</span></span></li>`).join("");
+
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  // Recipes: before/after snippets. ⟦ ⟧ marks the part that changes (shown highlighted, removed on copy).
+  const recipes = [
+    {
+      t: "Ganti tombol warna cepat jadi warna brand klien",
+      f: "js/app.js", find: "cari tulisan SWATCHES (baris ~32)",
+      b: 'const SWATCHES = ["#FFFFFF", "#111111", "#FF3B5C", "#FF7A00", "#FFD400", "#22CC55", "#1E90FF", "#8B5CF6"];',
+      a: 'const SWATCHES = ["#FFFFFF", "#111111", "⟦#E4002B⟧", "⟦#00A3E0⟧", "#FFD400"];',
+      n: "Kode warna selalu diawali # dan 6 huruf/angka. Boleh lebih sedikit atau lebih banyak dari 8.",
+    },
+    {
+      t: "Tambah ikon ke daftar ★ Populer untuk Ads",
+      f: "js/app.js", find: "cari tulisan POPULAR (baris ~14)",
+      b: 'lucide: [\n    "check", "circle-check", "badge-check", …',
+      a: 'lucide: [\n    "check", ⟦"rocket", "medal",⟧ "circle-check", "badge-check", …',
+      n: "Pakai nama persis seperti tulisan kecil di bawah ikon di app. Daftar lucide = tab Outline, phosphor = tab Solid.",
+    },
+    {
+      t: "Bikin animasi Pop lebih \"nendang\"",
+      f: "js/presets.js", find: 'cari id: "pop"',
+      b: 'scale: [[0, 0], [0.28, 1.15, "outCubic"], [0.5, 1, "inOutSine"]],',
+      a: 'scale: [[0, 0], [0.28, ⟦1.3⟧, "outCubic"], [0.5, 1, "inOutSine"]],',
+      n: "Angka 1.15 artinya membesar 15% sebelum balik ke ukuran normal. 1.3 = 30%. Jangan lebih dari 1.4 biar ikon nggak kepotong.",
+    },
+    {
+      t: "Bikin animasi lebih pelan",
+      f: "js/presets.js", find: 'cari id: "pop" (atau animasi lain)',
+      b: 'length: 0.5,\n    tracks: {\n      scale: [[0, 0], [0.28, 1.15, "outCubic"], [0.5, 1, "inOutSine"]],',
+      a: 'length: ⟦0.75⟧,\n    tracks: {\n      scale: [[0, 0], [⟦0.42⟧, 1.15, "outCubic"], [⟦0.75⟧, 1, "inOutSine"]],',
+      n: "Angka pertama di tiap [ ] adalah detik. Kalikan semuanya dengan angka yang sama (di sini × 1.5), termasuk length.",
+    },
+    {
+      t: "Tambah animasi baru: muncul dari bawah",
+      f: "js/presets.js", find: "paste sebelum baris ]; paling bawah",
+      b: '    },\n  },\n];',
+      a: '    },\n  },\n⟦  {\n    id: "rise",\n    label: "Naik",\n    hint: "Muncul dari bawah lalu berhenti",\n    length: 0.55,\n    tracks: {\n      y: [[0, 0.9], [0.38, -0.03, "outCubic"], [0.55, 0, "inOutSine"]],\n    },\n  },⟧\n];',
+      n: "Tombol \"Naik\" langsung muncul di app setelah refresh. Gerakan yang boleh: scale, x, y, rotate, draw. Kalau mau dipakai lewat Claude juga, tambahkan id-nya di claude-project/INSTRUCTIONS.md.",
+    },
+    {
+      t: "Ubah teks SOP satu halaman",
+      f: "sop.html", find: "cari kalimat yang mau diganti",
+      b: '<p class="muted" style="margin-top:12px">Masih bingung atau mau request animasi baru? Hubungi Fadil.</p>',
+      a: '<p class="muted" style="margin-top:12px">Masih bingung? ⟦Tanya di grup Team Fadil.⟧</p>',
+      n: "Ganti teks di antara tanda > dan <. Jangan hapus tanda < > nya.",
+    },
+  ];
+  const show = s => esc(s).replace(/⟦([\s\S]*?)⟧/g, "<mark>$1</mark>");
+  const plain = s => s.replace(/[⟦⟧]/g, "");
+  document.getElementById("recipes").innerHTML = recipes.map((r, i) => `
+    <div class="recipe">
+      <h3>${esc(r.t)}</h3>
+      <div class="where">File <code>${esc(r.f)}</code> · ${esc(r.find)}</div>
+      <div class="ba">
+        <div class="code before"><span class="lab">Sebelum</span>${show(r.b)}</div>
+        <div><div class="code after"><span class="lab">Sesudah</span>${show(r.a)}</div>
+        <button class="copy" data-i="${i}" type="button">Copy versi "Sesudah"</button></div>
+      </div>
+      <p class="note">${esc(r.n)}</p>
+    </div>`).join("");
+  document.getElementById("recipes").addEventListener("click", async e => {
+    const b = e.target.closest(".copy");
+    if (!b) return;
+    try {
+      await navigator.clipboard.writeText(plain(recipes[b.dataset.i].a));
+      b.textContent = "Tersalin ✓";
+    } catch {
+      b.textContent = "Nggak bisa copy otomatis, blok teksnya lalu Ctrl+C";
+    }
+    setTimeout(() => (b.textContent = 'Copy versi "Sesudah"'), 2500);
+  });
+
+  const trouble = [
+    ["Double-click file nggak terjadi apa-apa", "Pastikan ZIP sudah di-extract (Windows langkah 2). Di Mac, cek langkah izin \"Open Anyway\"."],
+    ["Browser bilang \"This site can't be reached\"", "Jendela hitam / Terminal-nya ketutup. Double-click Buka-di-Windows / Buka-di-Mac lagi."],
+    ["App kebuka tapi kosong / ikon nggak muncul", "Pakai Chrome atau Edge versi terbaru. Kalau habis ngoprek, batalkan perubahan terakhir (Ctrl+Z) lalu simpan."],
+    ["Download lama atau muncul \"encoder cadangan\"", "Browser kamu belum dukung encoder cepat. Tunggu sekali (download ±30 MB), atau pindah ke Chrome."],
+    ["Tepi ikon ada garis hijau", "Atur Intensity di Chroma Key, kecilkan ikonnya, dan pastikan warna yang diklik sama dengan nama file."],
+    ["Bagian ikon ikut hilang di CapCut", "Warna ikon mirip warna background. Set \"Warna background\" ke Otomatis lalu download ulang."],
+    ["Tombol animasi abu-abu", "Animasi Gambar cuma untuk ikon Outline. Pilih ikon Outline atau animasi lain."],
+    ["JSON dari Claude ditolak", "Copy semua pesan merahnya ke Claude dan minta diperbaiki. Jangan edit JSON-nya manual."],
+    ["Perubahan nggak muncul setelah ngoprek", "Pastikan file sudah disimpan, lalu refresh. Kalau masih sama, tekan Ctrl+Shift+R (Mac: ⌘⇧R)."],
+  ];
+  document.getElementById("trouble").innerHTML = trouble.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

@@ -23,7 +23,8 @@ button, input, select { font: inherit; color: inherit; }
 .topbar { display: flex; align-items: baseline; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
 .topbar h1 { margin: 0; font-size: 17px; }
 .topbar .sub { color: var(--muted); }
-.topbar .help { margin-left: auto; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; text-decoration: none; font-size: 13px; }
+.topbar .help:first-of-type { margin-left: auto; }
+.topbar .help { color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; text-decoration: none; font-size: 13px; }
 .topbar .help:hover { border-color: var(--accent); }
 
 .layout {
