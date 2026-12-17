@@ -1,0 +1,4 @@
+node_modules/
+tools/node_modules/
+tools/lucide-repo/
+.DS_Store

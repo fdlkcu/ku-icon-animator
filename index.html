@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ku Icon Animator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Ku Icon Animator</h1>
+    <span class="sub">Ikon animasi → MP4 green screen untuk CapCut</span>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: icon library -->
+    <section class="panel library">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-lib="lucide" role="tab">Outline</button>
+        <button class="tab" data-lib="phosphor" role="tab">Solid</button>
+      </div>
+      <input id="search" type="search" placeholder="Cari ikon (inggris): check, arrow, star…" autocomplete="off" />
+      <select id="category" aria-label="Kategori"></select>
+      <div id="grid" class="grid" aria-label="Daftar ikon"></div>
+      <button id="more" class="ghost" hidden>Tampilkan lebih banyak</button>
+    </section>
+
+    <!-- CENTER: preview -->
+    <section class="panel stage">
+      <div class="preview-wrap">
+        <canvas id="preview" width="1024" height="1024" aria-label="Preview animasi"></canvas>
+      </div>
+      <div class="playbar">
+        <button id="play" class="ghost" aria-label="Play / pause">❚❚</button>
+        <input id="scrub" type="range" min="0" max="47" value="0" aria-label="Posisi frame" />
+        <span id="frameLabel" class="mono">0 / 48</span>
+      </div>
+      <div class="keybox" id="keybox">
+        <div class="swatch" id="keySwatch"></div>
+        <div>
+          <div class="keytitle">Di CapCut: <b>Chroma Key</b> → pilih warna <b id="keyName">HIJAU</b></div>
+          <div class="keyhint" id="keyHint">Klik pipet di Chroma Key, lalu klik background video.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: settings + download -->
+    <section class="panel controls">
+      <h2>Animasi</h2>
+      <div id="presets" class="presets"></div>
+      <label class="row" id="reverseRow" hidden>Balik arah garis <input id="reverse" type="checkbox" /></label>
+
+      <h2>Tampilan</h2>
+      <label class="row">Warna ikon
+        <span class="color-pair">
+          <input id="color" type="color" value="#ff3b5c" />
+          <input id="colorHex" type="text" value="#FF3B5C" maxlength="7" class="mono" aria-label="Kode warna" />
+        </span>
+      </label>
+      <label class="row">Ukuran <span class="mono" id="sizeVal">70%</span></label>
+      <input id="size" type="range" min="30" max="85" value="70" />
+      <div id="strokeRow">
+        <label class="row">Tebal garis <span class="mono" id="strokeVal">2</span></label>
+        <input id="stroke" type="range" min="1" max="3.5" step="0.25" value="2" />
+      </div>
+
+      <h2>Durasi</h2>
+      <label class="row">Panjang klip <span class="mono" id="durVal">1.6 dtk</span></label>
+      <input id="duration" type="range" min="0.5" max="5" step="0.1" value="1.6" />
+      <label class="row">Ulangi animasi
+        <select id="loops">
+          <option value="1">1x</option><option value="2">2x</option><option value="3">3x</option>
+          <option value="4">4x</option><option value="5">5x</option>
+        </select>
+      </label>
+      <label class="row">FPS
+        <select id="fps">
+          <option value="24">24</option><option value="30" selected>30</option><option value="60">60</option>
+        </select>
+      </label>
+
+      <h2>Warna background (key)</h2>
+      <select id="keyMode" aria-label="Warna key">
+        <option value="auto">Otomatis (disarankan)</option>
+        <option value="green">Hijau #00FF00</option>
+        <option value="blue">Biru #0000FF</option>
+        <option value="magenta">Magenta #FF00FF</option>
+      </select>
+      <p id="keyWarn" class="warn" hidden></p>
+
+      <!-- Stays visible at the bottom of the panel, even on small screens -->
+      <div class="download-bar">
+        <button id="download" class="primary">Download MP4</button>
+        <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credits">
+    Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC) &amp;
+    <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT).
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

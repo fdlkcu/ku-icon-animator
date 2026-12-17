@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Only used to refresh the icon files. The app itself needs no install.",
+  "scripts": { "icons": "node build-icons.mjs" },
+  "dependencies": { "lucide-static": "^1.93.0", "@phosphor-icons/core": "^2.1.1" }
+}
