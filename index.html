@@ -18,11 +18,23 @@
       <div class="tabs" role="tablist">
         <button class="tab active" data-lib="lucide" role="tab">Outline</button>
         <button class="tab" data-lib="phosphor" role="tab">Solid</button>
+        <button class="tab" data-lib="paste" role="tab">Tempel JSON</button>
       </div>
-      <input id="search" type="search" placeholder="Cari ikon (inggris): check, arrow, star…" autocomplete="off" />
-      <select id="category" aria-label="Kategori"></select>
-      <div id="grid" class="grid" aria-label="Daftar ikon"></div>
-      <button id="more" class="ghost" hidden>Tampilkan lebih banyak</button>
+      <div id="browse" class="browse">
+        <input id="search" type="search" placeholder="Cari ikon (inggris): check, arrow, star…" autocomplete="off" />
+        <select id="category" aria-label="Kategori"></select>
+        <div id="grid" class="grid" aria-label="Daftar ikon"></div>
+        <button id="more" class="ghost" hidden>Tampilkan lebih banyak</button>
+      </div>
+      <div id="paste" class="paste" hidden>
+        <p class="paste-help">
+          Ikon nggak ada di library? Jelaskan ikonnya ke <b>Claude Project "Ku Icon Animator"</b>,
+          copy blok JSON yang dikasih Claude, lalu tempel di sini.
+        </p>
+        <textarea id="json" spellcheck="false" placeholder='{ "svg": "<svg ...>", "preset": "pop", "duration": 1.6, "fps": 30, "colors": { "primary": "#FF3B5C" } }'></textarea>
+        <button id="applyJson" class="primary">Pakai JSON</button>
+        <div id="jsonErrors" class="json-errors" hidden></div>
+      </div>
     </section>
 
     <!-- CENTER: preview -->

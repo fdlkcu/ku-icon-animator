@@ -154,3 +154,26 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .layout { grid-template-columns: 1fr; }
   .grid { max-height: 320px; }
 }
+
+/* ----- Library tabs: browse vs paste JSON ----- */
+.tabs { grid-template-columns: 1fr 1fr 1.3fr; }
+.tab { white-space: nowrap; font-size: 13px; }
+.browse, .paste { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.browse[hidden], .paste[hidden] { display: none; }
+.paste-help { margin: 0; color: var(--muted); font-size: 12px; }
+.paste-help b { color: var(--text); }
+#json {
+  flex: 1;
+  min-height: 160px;
+  resize: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
+  font: 11px/1.4 ui-monospace, Consolas, monospace;
+}
+.paste .primary { margin-top: 0; }
+.json-errors { font-size: 12px; padding: 8px 10px; border-radius: 7px; max-height: 40%; overflow-y: auto; }
+.json-errors ul { margin: 4px 0; padding-left: 18px; }
+.json-errors.bad { background: #3a1620; color: #ffb3c0; }
+.json-errors.good { background: #13301d; color: #9be7b0; }

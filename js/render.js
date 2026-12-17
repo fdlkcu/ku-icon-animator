@@ -35,10 +35,13 @@ function rightToLeftShapes(shapes, viewBox) {
 }
 
 // Prepares an icon once so every frame is quick to build.
-//   icon = { lib: "lucide" | "phosphor", name: "check", body: "<path .../>..." }
+//   Library icon: { lib: "lucide" | "phosphor", name: "check", body: "<path .../>..." }
+//   Pasted icon:  { lib: "custom", viewBox, rootAttrs, body, drawable } (already cleaned by validate.js)
 export function prepareIcon(icon) {
-  const outline = icon.lib === "lucide";
-  const viewBox = outline ? "0 0 24 24" : "0 0 256 256";
+  const custom = icon.lib === "custom";
+  // "outline" = the icon is made of lines, so the draw-on animation works.
+  const outline = custom ? icon.drawable : icon.lib === "lucide";
+  const viewBox = custom ? icon.viewBox : icon.lib === "lucide" ? "0 0 24 24" : "0 0 256 256";
   const doc = new DOMParser().parseFromString(
     `<svg xmlns="${SVG_NS}" viewBox="${viewBox}">${icon.body}</svg>`,
     "image/svg+xml"
@@ -48,14 +51,14 @@ export function prepareIcon(icon) {
   const shapes = [...svg.querySelectorAll("*")].filter((el) => DRAWABLE.has(el.localName));
   for (const el of shapes) el.setAttribute("pathLength", "1");
   const flipped = outline && /check/.test(icon.name || "") ? rightToLeftShapes(shapes, viewBox) : new Set();
-  return { outline, viewBox, svg, shapes, flipped };
+  return { custom, outline, viewBox, svg, shapes, flipped, rootAttrs: icon.rootAttrs || "" };
 }
 
 // Builds the SVG text for one frame.
 //   settings = { color, sizePct, strokeWidth, reverseDraw }
 function buildFrameSvg(prepared, pose, settings) {
   const S = VIDEO_SIZE;
-  const { svg, shapes, outline, viewBox, flipped } = prepared;
+  const { svg, shapes, outline, viewBox, flipped, custom, rootAttrs } = prepared;
 
   // Draw-on: shapes are drawn one after another. pose.draw = 1 means everything is drawn.
   const n = shapes.length;
@@ -79,9 +82,12 @@ function buildFrameSvg(prepared, pose, settings) {
 
   const iconPx = (S * settings.sizePct) / 100;
   const offset = (S - iconPx) / 2;
-  const paint = outline
-    ? `fill="none" stroke="${settings.color}" stroke-width="${settings.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"`
-    : `fill="${settings.color}"`;
+  // Pasted SVGs keep their own fill/stroke; "currentColor" in them becomes the chosen colour.
+  const paint = custom
+    ? `color="${settings.color}" ${rootAttrs}`
+    : outline
+      ? `fill="none" stroke="${settings.color}" stroke-width="${settings.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"`
+      : `fill="${settings.color}"`;
   const cx = S / 2 + pose.x * S;
   const cy = S / 2 + pose.y * S;
 

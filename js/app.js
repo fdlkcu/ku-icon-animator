@@ -9,6 +9,7 @@ import { poseAt, frameCount } from "./timeline.js";
 import { prepareIcon, renderFrame, VIDEO_SIZE } from "./render.js";
 import { KEY_COLORS, clashes, suggestKey } from "./keycolor.js";
 import { exportMp4 } from "./export.js";
+import { validateSpec } from "./validate.js";
 
 // ---------- Popular icons for ads, shown first ----------
 const POPULAR = {
@@ -46,6 +47,7 @@ const state = {
   strokeWidth: 2,
   reverseDraw: false,
   keyMode: "auto",
+  extraColors: [], // fixed colours inside a pasted SVG, also checked against the key colour
 };
 const libraries = {}; // lib -> array of icons, loaded on demand
 let prepared = null; // icon prepared for rendering
@@ -57,7 +59,7 @@ canvas.width = canvas.height = VIDEO_SIZE;
 
 // ---------- Key colour ----------
 function currentKey() {
-  if (state.keyMode === "auto") return suggestKey([state.colors.primary]);
+  if (state.keyMode === "auto") return suggestKey(iconColors());
   return KEY_COLORS.find((k) => k.id === state.keyMode);
 }
 
@@ -66,7 +68,7 @@ function updateKeyUi() {
   $("keySwatch").style.background = key.hex;
   $("keyName").textContent = `${key.label} (${key.hex})`;
   const warn = $("keyWarn");
-  if (clashes(state.colors.primary, key)) {
+  if (iconColors().some((c) => clashes(c, key))) {
     warn.hidden = false;
     warn.textContent = `Warna ikon terlalu mirip ${key.label}. Chroma Key bisa ikut menghapus ikon. Pakai "Otomatis".`;
   } else if (state.keyMode === "auto" && key.id !== "green") {
@@ -75,6 +77,11 @@ function updateKeyUi() {
   } else {
     warn.hidden = true;
   }
+}
+
+// Every colour that ends up in the video: the chosen colour plus any fixed colours of a pasted SVG.
+function iconColors() {
+  return [state.colors.primary, ...(state.lib === "custom" ? state.extraColors : [])];
 }
 
 function settings() {
@@ -160,9 +167,16 @@ function selectIcon(icon) {
   drawCurrent();
 }
 
+function showTab(tab) {
+  for (const t of document.querySelectorAll(".tab")) t.classList.toggle("active", t.dataset.lib === tab);
+  $("browse").hidden = tab === "paste";
+  $("paste").hidden = tab !== "paste";
+}
+
 async function switchLibrary(lib) {
+  showTab(lib);
+  if (lib === "paste") return; // keep the current icon until a JSON is applied
   state.lib = lib;
-  for (const t of document.querySelectorAll(".tab")) t.classList.toggle("active", t.dataset.lib === lib);
   $("strokeRow").hidden = lib !== "lucide";
   const list = await loadLibrary(lib);
   fillCategories(list);
@@ -173,7 +187,7 @@ async function switchLibrary(lib) {
 
 // ---------- Presets ----------
 function refreshPresets() {
-  const outline = state.lib === "lucide";
+  const outline = prepared ? prepared.outline : state.lib === "lucide";
   // Draw-on presets need an outline icon. If one is selected on a solid icon, fall back to Pop.
   if (!outline && getPreset(state.preset).strokeOnly) state.preset = "pop";
   $("presets").innerHTML = PRESETS.map((p) => {
@@ -184,6 +198,40 @@ function refreshPresets() {
     );
   }).join("");
   $("reverseRow").hidden = !getPreset(state.preset).strokeOnly;
+}
+
+// ---------- Paste JSON (describe mode) ----------
+// The JSON comes from the Claude Project. validate.js checks everything and rebuilds the SVG.
+function applyJson() {
+  const box = $("jsonErrors");
+  const result = validateSpec($("json").value);
+  if (!result.ok) {
+    box.hidden = false;
+    box.className = "json-errors bad";
+    box.innerHTML =
+      "<b>JSON ditolak:</b><ul>" +
+      result.errors.map((e) => `<li>${e.replace(/</g, "&lt;")}</li>`).join("") +
+      "</ul><small>Copy pesan ini ke Claude dan minta diperbaiki.</small>";
+    return;
+  }
+  const { spec, icon } = result;
+  state.lib = "custom";
+  state.icon = { n: "ikon-claude" }; // used in the download file name
+  state.extraColors = icon.colors;
+  prepared = prepareIcon(icon);
+  state.preset = spec.preset;
+  state.duration = spec.duration;
+  state.fps = spec.fps;
+  $("duration").value = spec.duration;
+  $("durVal").textContent = `${spec.duration.toFixed(1)} dtk`;
+  $("fps").value = String(spec.fps);
+  $("strokeRow").hidden = true; // pasted SVGs keep their own line thickness
+  setColor(spec.primary);
+  refreshPresets();
+  restart();
+  box.hidden = false;
+  box.className = "json-errors good";
+  box.textContent = "JSON dipakai. Atur ukuran/warna kalau perlu, lalu Download.";
 }
 
 // ---------- Preview playback (frame-stepped, same frames as the export) ----------
@@ -371,6 +419,7 @@ $("scrub").oninput = (e) => {
 };
 $("download").onclick = download;
 $("downloadPng").onclick = downloadPng;
+$("applyJson").onclick = applyJson;
 $("swatches").onclick = (e) => {
   const btn = e.target.closest(".sw");
   if (btn) setColor(btn.dataset.color);
