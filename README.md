@@ -28,6 +28,7 @@ background, 1024×1024. CapCut keeps PNG transparency for single images, so no C
 | File | What it does |
 | --- | --- |
 | `index.html` | The page layout |
+| `sop.html` | One-page editor SOP (Bahasa Indonesia), linked as "Panduan (SOP)" in the app. Prints on one A4 page |
 | `css/style.css` | Styling |
 | `js/app.js` | Connects the buttons and sliders to everything else |
 | `js/presets.js` | **The animations.** Plain data, edit this to add or tune animations |
