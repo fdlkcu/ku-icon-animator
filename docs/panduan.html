@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panduan Ku Icon Animator</title>
-<meta name="claude:search" content="Panduan bergambar untuk Ku Icon Animator: cara memasang app di Windows dan Mac, cara membuat ikon animasi dan memakainya di CapCut dengan Chroma Key, dan cara mengubah warna, ikon populer serta animasi sendiri. Berisi screenshot app bernomor, ilustrasi jendela Windows dan Mac, dan resep kode yang bisa disalin. Mirip buku manual atau tutorial langkah demi langkah.">
+<meta name="claude:search" content="Panduan bergambar untuk Ku Icon Animator: cara memasang app di Windows dan Mac, cara membuat ikon animasi dan memakainya di CapCut dengan Chroma Key, cara menyimpan ikon per klien di folder dan membagikannya ke tim lewat admin, shortcut keyboard, dan cara mengubah warna, ikon populer serta animasi sendiri. Berisi screenshot app bernomor, ilustrasi jendela Windows dan Mac, dan resep kode yang bisa disalin. Mirip buku manual atau tutorial langkah demi langkah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -108,6 +108,15 @@ code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.9em;ove
 .slider{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:8px}
 .slider span{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) 62%,var(--line) 62%);position:relative}
 .slider span::after{content:"";position:absolute;left:62%;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--red);transform:translate(-50%,-50%)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px;padding:0;list-style:none}
+.news li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.news li>b{display:block;font-size:16px;margin-bottom:2px}
+.news li .e{font-size:22px;display:block;margin-bottom:6px}
+.news li p{margin:0;font-size:14.5px;color:var(--muted)}
+kbd{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.85em;padding:2px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:3px;background:var(--soft)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px;padding:0;margin:10px 0 0;list-style:none}
+.keys li{display:flex;gap:10px;align-items:center}
+.keys li kbd{min-width:34px;text-align:center}
 .sw3{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .sw3 div{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
 .sw3 i{width:22px;height:22px;border-radius:5px;display:inline-block;border:1px solid #0002}
@@ -150,7 +159,7 @@ footer{font-size:14px;color:var(--muted)}
 <header class="band hero">
   <div class="wrap">
     <h1>Bikin ikon animasi buat ads, <span>tanpa ribet.</span></h1>
-    <p class="lead">Panduan lengkap Ku Icon Animator: cara pasang di Windows &amp; Mac, cara pakai sampai masuk CapCut, dan cara ngoprek sendiri. Semua pakai gambar, nggak perlu ngerti coding.</p>
+    <p class="lead">Panduan lengkap Ku Icon Animator: cara pasang di Windows &amp; Mac, cara pakai sampai masuk CapCut, folder ikon per klien, dan cara ngoprek sendiri. Semua pakai gambar, nggak perlu ngerti coding.</p>
     <div class="shot" id="shot">
       <img src="img/app.png" alt="Tampilan Ku Icon Animator dengan nomor penjelasan" width="1280" height="760">
     </div>
@@ -160,15 +169,33 @@ footer{font-size:14px;color:var(--muted)}
 
 <nav class="nav" aria-label="Bagian panduan">
   <div class="scroll">
+    <a href="#baru">Yang baru ✨</a>
     <a href="#pasang">1. Pasang</a>
     <a href="#windows">Windows</a>
     <a href="#mac">Mac</a>
     <a href="#pakai">2. Cara pakai</a>
+    <a href="#folder">Folder per klien</a>
     <a href="#capcut">3. Di CapCut</a>
     <a href="#oprek">4. Ngoprek sendiri</a>
     <a href="#masalah">Kalau ada masalah</a>
   </div>
 </nav>
+
+<!-- ============ YANG BARU ============ -->
+<section class="band alt" id="baru">
+  <div class="wrap">
+    <h2>Yang baru ✨</h2>
+    <p class="lead">Tampilannya diperbarui biar lebih cepat dipakai. Cara kerjanya sama: pilih ikon, pilih animasi, download, Chroma Key di CapCut.</p>
+    <ul class="news">
+      <li><span class="e">📁</span><b>Folder per klien</b><p>Simpan ikon yang sering dipakai klien, lengkap dengan animasi, warna, dan warna brand-nya. Bisa dibagikan ke semua editor lewat admin. <a href="#folder">Lihat caranya</a></p></li>
+      <li><span class="e">🎞️</span><b>Preview di tombol animasi</b><p>Tiap kotak animasi langsung memperlihatkan gerakannya pakai ikon yang kamu pilih. Nggak perlu coba satu-satu.</p></li>
+      <li><span class="e">🔎</span><b>Cari pakai Bahasa Indonesia</b><p>Ketik <code>centang</code>, <code>panah</code>, <code>keranjang</code>, <code>diskon</code>, <code>hadiah</code>… Bahasa Inggris tetap bisa dan paling lengkap.</p></li>
+      <li><span class="e">👀</span><b>Hasil di CapCut</b><p>Tombol di atas preview untuk melihat ikon tanpa background hijau, kira-kira seperti setelah Chroma Key.</p></li>
+      <li><span class="e">💾</span><b>Pengaturan diingat</b><p>Warna, ukuran, animasi, dan ikon terakhir tetap ada waktu app dibuka lagi. Mau mulai dari awal? Klik <b>↺ Reset pengaturan</b>.</p></li>
+      <li><span class="e">⌨️</span><b>Shortcut keyboard</b><p><kbd>Spasi</kbd> play/pause, <kbd>D</kbd> download, <kbd>S</kbd> simpan ke folder, dan lainnya. <a href="#shortcut">Daftar lengkap</a></p></li>
+    </ul>
+  </div>
+</section>
 
 <!-- ============ 1. PASANG ============ -->
 <section class="band" id="pasang">
@@ -400,19 +427,20 @@ footer{font-size:14px;color:var(--muted)}
     <div class="steps" style="counter-reset:s">
       <div class="step">
         <div class="txt"><h3>Pilih ikon</h3>
-          <p>Tab <b>Outline</b> = ikon garis. Tab <b>Solid</b> = ikon padat. Cari pakai <b>bahasa Inggris</b>: <code>check</code>, <code>arrow</code>, <code>star</code>, <code>gift</code>.</p>
-          <p class="note">Bingung? Buka daftar <b>★ Populer untuk Ads</b>. Isinya ikon yang paling sering dipakai di DR ads.</p></div>
+          <p>Tab <b>Outline</b> = ikon garis. Tab <b>Solid</b> = ikon padat. Cari pakai <b>bahasa Inggris</b> (<code>check</code>, <code>arrow</code>, <code>star</code>) atau Indonesia (<code>centang</code>, <code>panah</code>, <code>hadiah</code>). Tekan <kbd>Enter</kbd> untuk langsung pakai hasil pertama.</p>
+          <p class="note">Bingung? Buka daftar <b>★ Populer untuk Ads</b>. Isinya ikon yang paling sering dipakai di DR ads. Ikon klien yang sudah kamu simpan ada di tab <b>Folder</b>.</p></div>
         <div class="vis"><div class="sw3"><div>check</div><div>arrow-right</div><div>star</div><div>gift</div><div>shopping-cart</div></div></div>
       </div>
       <div class="step">
         <div class="txt"><h3>Pilih animasi</h3>
-          <p>Klik salah satu kotak animasi. Preview di tengah langsung berubah.</p>
-          <p class="note"><b>Gambar</b> dan <b>Pop + Gambar</b> cuma bisa untuk ikon Outline (tombolnya jadi abu-abu kalau ikonnya Solid).</p></div>
+          <p>Tiap kotak animasi memperlihatkan gerakannya pakai ikon yang kamu pilih. Klik salah satu, preview di tengah langsung berubah. Penjelasan singkatnya muncul di bawah kotak-kotak itu.</p>
+          <p class="note"><b>Gambar</b> dan <b>Pop + Gambar</b> cuma bisa untuk ikon Outline (tombolnya jadi abu-abu kalau ikonnya Solid). Mau garisnya tergambar dari arah sebaliknya? Nyalakan <b>Balik arah garis</b>.</p></div>
         <div class="vis"><div class="sw3"><div>Pop</div><div>Gambar</div><div>Pop + Gambar</div><div>Bounce</div><div>Pulse</div><div>Shake</div><div>Slide In</div><div>Spin In</div></div></div>
       </div>
       <div class="step">
         <div class="txt"><h3>Atur warna &amp; ukuran</h3>
-          <p>Klik kotak warna cepat, atau ketik kode warna brand (contoh <code>#FF3B5C</code>). Geser <b>Ukuran</b> dan <b>Panjang klip</b> sesuai kebutuhan.</p></div>
+          <p>Klik kotak warna cepat, atau ketik kode warna brand (contoh <code>#FF3B5C</code>). Geser <b>Ukuran</b> dan <b>Panjang klip</b> sesuai kebutuhan. <b>Ulangi animasi</b> dan <b>FPS</b> tinggal klik tombolnya.</p>
+          <p class="note">Lagi buka folder klien yang punya warna brand? Kotak warna cepat otomatis jadi warna brand klien itu. Klik <b>Hasil di CapCut</b> di atas preview untuk cek tampilannya tanpa background hijau.</p></div>
         <div class="vis"><div style="width:100%;max-width:360px">
           <div class="sw3"><i style="background:#fff;width:30px;height:30px;border-radius:7px;border:1px solid #0003"></i><i style="background:#111;width:30px;height:30px;border-radius:7px"></i><i style="background:#ff3b5c;width:30px;height:30px;border-radius:7px;outline:3px solid var(--ink);outline-offset:2px"></i><i style="background:#ff7a00;width:30px;height:30px;border-radius:7px"></i><i style="background:#ffd400;width:30px;height:30px;border-radius:7px"></i><i style="background:#1e90ff;width:30px;height:30px;border-radius:7px"></i></div>
           <div class="slider">Ukuran <span></span></div>
@@ -421,12 +449,12 @@ footer{font-size:14px;color:var(--muted)}
       </div>
       <div class="step">
         <div class="txt"><h3>Download MP4</h3>
-          <p>Klik tombol merah <b>Download MP4</b>. Tunggu sampai muncul tulisan <b>Selesai</b> (biasanya 1–3 detik).</p>
+          <p>Klik tombol merah <b>Download MP4</b> (atau tekan <kbd>D</kbd>). Persentasenya jalan di dalam tombol. Tunggu sampai muncul tulisan <b>✓ Selesai</b> (biasanya 1–3 detik).</p>
           <p class="note">Butuh gambar diam saja? Klik <b>Download PNG</b>. Background-nya transparan, jadi nggak perlu Chroma Key.</p></div>
         <div class="vis"><div style="width:100%;max-width:320px">
           <div style="background:var(--red);color:#fff;font-weight:800;text-align:center;padding:14px;border-radius:10px">Download MP4</div>
           <div style="border:1px solid var(--line);text-align:center;padding:10px;border-radius:10px;margin-top:8px">Download PNG (gambar diam)</div>
-          <p class="note mono" style="font-size:13px">Selesai: circle-check_pop-draw_hijau.mp4</p>
+          <p class="note mono" style="font-size:13px">✓ Selesai: circle-check_pop-draw_hijau.mp4</p>
         </div></div>
       </div>
     </div>
@@ -442,6 +470,61 @@ footer{font-size:14px;color:var(--muted)}
         <h3>Ikon warna hijau? Background otomatis ganti</h3>
         <p>Kalau ikonnya hijau, background hijau bakal ikut "makan" ikonnya di CapCut. App otomatis ganti background ke <b>biru</b>. Lihat kotak di bawah preview: warna itu yang dipilih di CapCut.</p>
         <img src="img/key-blue.png" alt="Ikon jempol hijau di atas background biru" style="border-radius:10px;margin-top:12px;border:1px solid var(--line)" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHORTCUT ============ -->
+<section class="band alt" id="shortcut" style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <h3>Shortcut keyboard</h3>
+      <p class="note">Berlaku selama kamu nggak lagi ngetik di kotak teks. Daftarnya juga ada di tombol <b>⌨ Shortcut</b> di pojok kanan atas app.</p>
+      <ul class="keys">
+        <li><kbd>Spasi</kbd> Play / pause preview</li>
+        <li><kbd>←</kbd><kbd>→</kbd> Mundur / maju 1 frame</li>
+        <li><kbd>R</kbd> Ulang dari awal</li>
+        <li><kbd>/</kbd> Langsung ke kotak cari</li>
+        <li><kbd>D</kbd> Download MP4</li>
+        <li><kbd>P</kbd> Download PNG</li>
+        <li><kbd>S</kbd> Simpan / buang ikon dari folder</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOLDER PER KLIEN ============ -->
+<section class="band" id="folder">
+  <div class="wrap">
+    <h2>Folder per klien</h2>
+    <p class="lead">Pegang klien yang sering pakai ikon yang sama? Simpan ikon-ikonnya di satu folder, lengkap dengan animasi, warna, dan warna brand klien.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Bikin &amp; isi folder</h3>
+        <ol>
+          <li>Pilih ikon, atur animasi dan warnanya.</li>
+          <li>Klik <b>☆ Simpan</b> di atas preview (atau tekan <b>S</b>). Belum punya folder? Ketik nama klien, folder langsung dibuat.</li>
+          <li>Buka tab <b>Folder</b> untuk lihat isinya. Klik ikon di folder: animasi dan warnanya ikut terpakai.</li>
+          <li>Klik <b>+ #warna</b> di bagian Warna brand untuk menyimpan warna klien. Tombol warna cepat otomatis jadi warna brand klien itu.</li>
+        </ol>
+        <img src="img/folder.png" alt="Tab Folder berisi ikon klien dengan warna brand" style="border-radius:10px;margin-top:12px;border:1px solid var(--line)" loading="lazy">
+        <p class="note">Folder tersimpan di browser komputer kamu. Ganti laptop/browser atau hapus data browser = folder hilang. Klik <b>⤓ Export</b> untuk backup, lalu <b>⤒ Import file folder</b> di komputer lain.</p>
+      </div>
+      <div class="card">
+        <h3>Bagikan ke semua editor</h3>
+        <ol>
+          <li>Di tab <b>Folder</b>, klik <b>📨 Kirim ke admin</b>. File folder (misalnya <code>klien-a.json</code>) ter-download.</li>
+          <li>Kirim file itu ke admin lewat Slack/WA.</li>
+          <li>Setelah admin publish, folder muncul di bagian <b>Folder tim (dari admin)</b> untuk semua editor.</li>
+        </ol>
+        <p class="note">Folder tim nggak bisa diubah langsung. Mau ubah? Klik <b>⧉ Salin ke Folder saya</b>, edit, lalu kirim lagi ke admin.</p>
+        <h3 style="margin-top:22px">Untuk admin: cara publish</h3>
+        <ol>
+          <li>Taruh file dari editor di folder <code>folders/</code> di GitHub (tombol <b>Add file → Upload files</b>).</li>
+          <li>Buka <code>folders/index.json</code>, klik <b>pensil ✎</b>, tambahkan nama filenya:<br><code>{ "folders": ["klien-a.json"] }</code></li>
+          <li>Klik <b>Commit changes</b>. Sekitar 1 menit kemudian folder muncul untuk semua editor (setelah refresh).</li>
+        </ol>
       </div>
     </div>
   </div>
@@ -544,14 +627,15 @@ footer{font-size:14px;color:var(--muted)}
 {
   // Numbered pins on the app screenshot: [x%, y%, title, explanation]
   const pins = [
-    [6, 13, "Jenis ikon", "Outline (garis), Solid (padat), atau Tempel JSON dari Claude."],
-    [6, 19.5, "Cari ikon", "Ketik dalam bahasa Inggris: check, arrow, star."],
-    [10.5, 31, "Pilih ikon", "Klik salah satu ikon. Yang dipilih ada garis merahnya."],
-    [32.5, 13, "Preview", "Persis seperti hasil download."],
-    [75, 13, "Animasi", "Klik untuk ganti gerakan."],
-    [75, 70, "Warna", "Klik kotak warna, atau ketik kode warna."],
-    [75, 81, "Download", "MP4 untuk animasi, PNG untuk gambar diam."],
-    [30, 88, "Warna Chroma Key", "Warna yang harus dipilih di CapCut."],
+    [3, 17, "Jenis ikon", "Outline (garis), Solid (padat), atau Tempel JSON dari Claude."],
+    [3, 24, "Cari ikon", "Ketik bahasa Inggris atau Indonesia: check, centang, panah, star."],
+    [3, 37.5, "Pilih ikon", "Klik salah satu ikon. Yang dipilih ada garis merahnya."],
+    [33, 21, "Preview", "Persis seperti hasil download."],
+    [55.5, 13, "Cek hasil", "Klik Hasil di CapCut untuk lihat ikon tanpa background hijau."],
+    [75.5, 25, "Animasi", "Tiap kotak menunjukkan gerakannya. Klik untuk ganti."],
+    [75.5, 58, "Warna", "Klik kotak warna, atau ketik kode warna."],
+    [75.5, 80, "Download", "MP4 untuk animasi, PNG untuk gambar diam."],
+    [30, 89, "Warna Chroma Key", "Warna yang harus dipilih di CapCut."],
   ];
   document.getElementById("shot").insertAdjacentHTML("beforeend",
     pins.map((p, i) => `<span class="pin" style="left:${p[0]}%;top:${p[1]}%">${i + 1}</span>`).join(""));
@@ -562,11 +646,11 @@ footer{font-size:14px;color:var(--muted)}
   // Recipes: before/after snippets. ⟦ ⟧ marks the part that changes (shown highlighted, removed on copy).
   const recipes = [
     {
-      t: "Ganti tombol warna cepat jadi warna brand klien",
+      t: "Ganti tombol warna cepat untuk semua orang",
       f: "js/app.js", find: "cari tulisan SWATCHES (baris ~32)",
       b: 'const SWATCHES = ["#FFFFFF", "#111111", "#FF3B5C", "#FF7A00", "#FFD400", "#22CC55", "#1E90FF", "#8B5CF6"];',
       a: 'const SWATCHES = ["#FFFFFF", "#111111", "⟦#E4002B⟧", "⟦#00A3E0⟧", "#FFD400"];',
-      n: "Kode warna selalu diawali # dan 6 huruf/angka. Boleh lebih sedikit atau lebih banyak dari 8.",
+      n: "Kode warna selalu diawali # dan 6 huruf/angka. Boleh lebih sedikit atau lebih banyak dari 8. Cuma butuh warna satu klien? Lebih gampang simpan sebagai warna brand di folder klien itu, tanpa ngoprek.",
     },
     {
       t: "Tambah ikon ke daftar ★ Populer untuk Ads",
@@ -574,6 +658,13 @@ footer{font-size:14px;color:var(--muted)}
       b: 'lucide: [\n    "check", "circle-check", "badge-check", …',
       a: 'lucide: [\n    "check", ⟦"rocket", "medal",⟧ "circle-check", "badge-check", …',
       n: "Pakai nama persis seperti tulisan kecil di bawah ikon di app. Daftar lucide = tab Outline, phosphor = tab Solid.",
+    },
+    {
+      t: "Tambah kata pencarian Bahasa Indonesia",
+      f: "js/app.js", find: "cari tulisan SYNONYMS (baris ~37)",
+      b: 'const SYNONYMS = {\n  centang: ["check"], ceklis: ["check"], …',
+      a: 'const SYNONYMS = {\n  ⟦dompet: ["wallet"], sepatu: ["footprints"],⟧\n  centang: ["check"], ceklis: ["check"], …',
+      n: "Kiri = kata yang diketik editor (huruf kecil). Kanan = kata bahasa Inggris yang dicari di nama/tag ikon. Boleh lebih dari satu: [\"cart\", \"basket\"].",
     },
     {
       t: "Bikin animasi Pop lebih \"nendang\"",
@@ -638,6 +729,12 @@ footer{font-size:14px;color:var(--muted)}
     ["Bagian ikon ikut hilang di CapCut", "Warna ikon mirip warna background. Set \"Warna background\" ke Otomatis lalu download ulang."],
     ["Tombol animasi abu-abu", "Animasi Gambar cuma untuk ikon Outline. Pilih ikon Outline atau animasi lain."],
     ["JSON dari Claude ditolak", "Copy semua pesan merahnya ke Claude dan minta diperbaiki. Jangan edit JSON-nya manual."],
+    ["Folder saya hilang", "Folder tersimpan di browser. Cek apakah kamu pakai browser/komputer yang sama dan alamat yang sama (versi offline kadang pindah ke localhost:8001). Kalau data browser dihapus, folder hilang: Import file backup dari Export, atau minta admin publish jadi Folder tim."],
+    ["Tombol ☆ Simpan nggak ada", "Ikon dari Tempel JSON nggak bisa masuk folder. Simpan JSON-nya di catatan, atau pakai ikon dari tab Outline/Solid."],
+    ["\"Folder tim nggak bisa diubah\"", "Folder tim dikelola admin. Klik ⧉ Salin ke Folder saya, ubah di situ, lalu Kirim ke admin lagi."],
+    ["Folder tim belum muncul setelah dipublish admin", "Refresh app (Ctrl+Shift+R / ⌘⇧R). Pakai versi offline? Download ZIP baru dulu."],
+    ["File folder ditolak waktu Import", "File-nya bukan file folder dari app ini, atau sudah diedit manual. Minta file aslinya lagi (Export / Kirim ke admin)."],
+    ["Warna / ukuran / animasi kok bukan default", "App mengingat pengaturan terakhir. Klik ↺ Reset pengaturan di bawah panel kanan."],
     ["Perubahan nggak muncul setelah ngoprek", "Pastikan file sudah disimpan, lalu refresh. Kalau masih sama, tekan Ctrl+Shift+R (Mac: ⌘⇧R)."],
   ];
   document.getElementById("trouble").innerHTML = trouble.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");

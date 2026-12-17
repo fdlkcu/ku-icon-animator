@@ -4,14 +4,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ku Icon Animator</title>
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff3b5c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="topbar">
-    <h1>Ku Icon Animator</h1>
-    <span class="sub">Ikon animasi → MP4 green screen untuk CapCut</span>
-    <a class="help" href="docs/panduan.html" target="_blank">Panduan lengkap</a>
-    <a class="help" href="sop.html" target="_blank">SOP 1 halaman</a>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M9 16.5l4.5 4.5L23 11.5" /></svg>
+      </span>
+      <div>
+        <h1>Ku Icon Animator</h1>
+        <span class="sub">Ikon animasi → MP4 green screen untuk CapCut</span>
+      </div>
+    </div>
+    <nav class="topnav">
+      <button id="shortcutsBtn" class="help" type="button" title="Shortcut keyboard">⌨<span class="hide-sm"> Shortcut</span></button>
+      <a class="help" href="docs/panduan.html" target="_blank">📘<span class="hide-sm"> Panduan lengkap</span></a>
+      <a class="help" href="sop.html" target="_blank">📄<span class="hide-sm"> SOP 1 halaman</span></a>
+    </nav>
   </header>
 
   <!-- Shown only when this browser has no fast encoder (see checkEncoder in js/app.js) -->
@@ -24,23 +36,50 @@
 
   <main class="layout">
     <!-- LEFT: icon library -->
-    <section class="panel library">
+    <section class="panel library" aria-labelledby="h-icon">
+      <h2 class="step" id="h-icon"><span class="num">1</span> Pilih ikon</h2>
       <div class="tabs" role="tablist">
-        <button class="tab active" data-lib="lucide" role="tab">Outline</button>
-        <button class="tab" data-lib="phosphor" role="tab">Solid</button>
-        <button class="tab" data-lib="paste" role="tab">Tempel JSON</button>
+        <button class="tab active" data-lib="lucide" role="tab" title="Ikon garis (bisa animasi Gambar)">Outline</button>
+        <button class="tab" data-lib="phosphor" role="tab" title="Ikon padat">Solid</button>
+        <button class="tab" data-lib="folders" role="tab" title="Folder ikon per klien">Folder</button>
+        <button class="tab" data-lib="paste" role="tab" title="Ikon custom dari Claude Project">Tempel JSON</button>
       </div>
       <div id="browse" class="browse">
-        <input id="search" type="search" placeholder="Cari ikon (inggris): check, arrow, star…" autocomplete="off" />
-        <select id="category" aria-label="Kategori"></select>
-        <div id="grid" class="grid" aria-label="Daftar ikon"></div>
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="search" type="search" placeholder="Cari ikon: centang, panah, star…" autocomplete="off" aria-label="Cari ikon" />
+          <kbd class="kbd-hint hide-sm" title="Tekan / untuk cari">/</kbd>
+        </div>
+        <div class="filter-row">
+          <select id="category" aria-label="Kategori"></select>
+          <span id="count" class="count mono"></span>
+        </div>
+        <div id="grid" class="grid" aria-label="Daftar ikon">
+          <p class="empty">Memuat ikon…</p>
+        </div>
         <button id="more" class="ghost" hidden>Tampilkan lebih banyak</button>
       </div>
+      <div id="folders" class="folders" hidden>
+        <div class="folder-bar">
+          <select id="folderSel" aria-label="Pilih folder"></select>
+          <button id="folderNew" class="ghost" type="button" title="Bikin folder baru, misalnya satu per klien">+ Baru</button>
+        </div>
+        <div id="folderInfo" class="folder-info"></div>
+        <div id="fgrid" class="grid" aria-label="Ikon di folder"></div>
+        <div class="folder-foot">
+          <button id="folderImport" class="link-btn" type="button" title="Buka file folder (.json) dari backup atau dari editor lain">⤒ Import file folder</button>
+          <input id="folderFile" type="file" accept=".json,application/json" hidden />
+        </div>
+      </div>
       <div id="paste" class="paste" hidden>
-        <p class="paste-help">
-          Ikon nggak ada di library? Jelaskan ikonnya ke <b>Claude Project "Ku Icon Animator"</b>,
-          copy blok JSON yang dikasih Claude, lalu tempel di sini.
-        </p>
+        <div class="paste-help">
+          <b>Ikon nggak ada di library?</b>
+          <ol>
+            <li>Jelaskan ikonnya ke <b>Claude Project "Ku Icon Animator"</b>.</li>
+            <li>Copy blok JSON yang dikasih Claude.</li>
+            <li>Tempel di bawah, lalu klik <b>Pakai JSON</b>.</li>
+          </ol>
+        </div>
         <textarea id="json" spellcheck="false" placeholder='{ "svg": "<svg ...>", "preset": "pop", "duration": 1.6, "fps": 30, "colors": { "primary": "#FF3B5C" } }'></textarea>
         <button id="applyJson" class="primary">Pakai JSON</button>
         <div id="jsonErrors" class="json-errors" hidden></div>
@@ -48,14 +87,40 @@
     </section>
 
     <!-- CENTER: preview -->
-    <section class="panel stage">
+    <section class="panel stage" aria-label="Preview">
+      <div class="stage-head">
+        <div class="now">
+          <span id="nowIcon" class="now-icon" aria-hidden="true"></span>
+          <div class="now-text">
+            <b id="nowName">–</b>
+            <span id="nowMeta" class="now-meta"></span>
+          </div>
+        </div>
+        <div class="head-actions">
+        <button id="saveBtn" class="save-btn" type="button" title="Simpan ikon ini (dengan animasi &amp; warnanya) ke folder">
+          <span class="star" aria-hidden="true">☆</span><span id="saveLabel">Simpan</span>
+        </button>
+        <div class="seg seg-sm" id="bgMode" role="radiogroup" aria-label="Background preview">
+          <button type="button" data-bg="key" class="active" role="radio" aria-checked="true" title="Seperti file MP4 yang di-download">Green screen</button>
+          <button type="button" data-bg="clear" role="radio" aria-checked="false" title="Kira-kira hasil setelah Chroma Key di CapCut">Hasil di CapCut</button>
+        </div>
+        </div>
+      </div>
       <div class="preview-wrap">
-        <canvas id="preview" width="1024" height="1024" aria-label="Preview animasi"></canvas>
+        <div class="preview-box" id="previewBox">
+          <canvas id="preview" width="1024" height="1024" aria-label="Preview animasi"></canvas>
+        </div>
       </div>
       <div class="playbar">
-        <button id="play" class="ghost" aria-label="Play / pause">❚❚</button>
+        <button id="play" class="icon-btn" aria-label="Play / pause" title="Play / pause (Spasi)">
+          <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5z" /></svg>
+        </button>
+        <button id="replay" class="icon-btn" aria-label="Ulang dari awal" title="Ulang dari awal (R)">
+          <svg class="line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+        </button>
         <input id="scrub" type="range" min="0" max="47" value="0" aria-label="Posisi frame" />
-        <span id="frameLabel" class="mono">0 / 48</span>
+        <span id="frameLabel" class="mono time">0 / 48</span>
       </div>
       <div class="keybox" id="keybox">
         <div class="swatch" id="keySwatch"></div>
@@ -67,55 +132,77 @@
     </section>
 
     <!-- RIGHT: settings + download -->
-    <section class="panel controls">
-      <h2>Animasi</h2>
-      <div id="presets" class="presets"></div>
-      <label class="row" id="reverseRow" hidden>Balik arah garis <input id="reverse" type="checkbox" /></label>
+    <section class="panel controls" aria-label="Pengaturan">
+      <div class="controls-scroll">
+        <h2 class="step"><span class="num">2</span> Animasi</h2>
+        <div id="presets" class="presets"></div>
+        <p id="presetHint" class="preset-hint"></p>
+        <label class="row check-row" id="reverseRow" hidden>
+          <span>Balik arah garis</span>
+          <span class="switch"><input id="reverse" type="checkbox" /><span></span></span>
+        </label>
 
-      <h2>Tampilan</h2>
-      <label class="row">Warna ikon
-        <span class="color-pair">
-          <input id="color" type="color" value="#ff3b5c" />
-          <input id="colorHex" type="text" value="#FF3B5C" maxlength="7" class="mono" aria-label="Kode warna" />
-        </span>
-      </label>
-      <div id="swatches" class="swatches" aria-label="Warna cepat"></div>
-      <label class="row">Ukuran <span class="mono" id="sizeVal">70%</span></label>
-      <input id="size" type="range" min="30" max="85" value="70" />
-      <div id="strokeRow">
-        <label class="row">Tebal garis <span class="mono" id="strokeVal">2</span></label>
-        <input id="stroke" type="range" min="1" max="3.5" step="0.25" value="2" />
+        <h2 class="step"><span class="num">3</span> Tampilan</h2>
+        <div class="field">
+          <label class="row" for="colorHex">Warna ikon
+            <span class="color-pair">
+              <input id="color" type="color" value="#ff3b5c" aria-label="Pilih warna" />
+              <input id="colorHex" type="text" value="#FF3B5C" maxlength="7" class="mono" aria-label="Kode warna" />
+            </span>
+          </label>
+          <div id="swatchLabel" class="swatch-label" hidden></div>
+          <div id="swatches" class="swatches" aria-label="Warna cepat"></div>
+        </div>
+        <div class="field">
+          <label class="row" for="size">Ukuran <span class="val mono" id="sizeVal">70%</span></label>
+          <input id="size" type="range" min="30" max="85" value="70" />
+        </div>
+        <div class="field" id="strokeRow">
+          <label class="row" for="stroke">Tebal garis <span class="val mono" id="strokeVal">2</span></label>
+          <input id="stroke" type="range" min="1" max="3.5" step="0.25" value="2" />
+        </div>
+
+        <h2 class="step">Durasi</h2>
+        <div class="field">
+          <label class="row" for="duration">Panjang klip <span class="val mono" id="durVal">1.6 dtk</span></label>
+          <input id="duration" type="range" min="0.5" max="5" step="0.1" value="1.6" />
+        </div>
+        <div class="row">
+          <span>Ulangi animasi</span>
+          <div class="seg" id="loops" role="radiogroup" aria-label="Ulangi animasi">
+            <button type="button" data-v="1">1x</button><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button>
+          </div>
+        </div>
+        <div class="row">
+          <span>FPS</span>
+          <div class="seg" id="fps" role="radiogroup" aria-label="FPS">
+            <button type="button" data-v="24">24</button><button type="button" data-v="30">30</button><button type="button" data-v="60">60</button>
+          </div>
+        </div>
+
+        <h2 class="step">Warna background (key)</h2>
+        <div class="seg seg-key" id="keyMode" role="radiogroup" aria-label="Warna key">
+          <button type="button" data-v="auto" title="Disarankan: dipilih otomatis supaya nggak bentrok dengan warna ikon"><i class="dot auto"></i>Otomatis</button>
+          <button type="button" data-v="green" title="#00FF00"><i class="dot" style="background:#00FF00"></i>Hijau</button>
+          <button type="button" data-v="blue" title="#0000FF"><i class="dot" style="background:#0000FF"></i>Biru</button>
+          <button type="button" data-v="magenta" title="#FF00FF"><i class="dot" style="background:#FF00FF"></i>Magenta</button>
+        </div>
+        <p id="keyWarn" class="warn" hidden></p>
+
+        <button id="reset" class="link-btn" type="button">↺ Reset pengaturan</button>
       </div>
-
-      <h2>Durasi</h2>
-      <label class="row">Panjang klip <span class="mono" id="durVal">1.6 dtk</span></label>
-      <input id="duration" type="range" min="0.5" max="5" step="0.1" value="1.6" />
-      <label class="row">Ulangi animasi
-        <select id="loops">
-          <option value="1">1x</option><option value="2">2x</option><option value="3">3x</option>
-          <option value="4">4x</option><option value="5">5x</option>
-        </select>
-      </label>
-      <label class="row">FPS
-        <select id="fps">
-          <option value="24">24</option><option value="30" selected>30</option><option value="60">60</option>
-        </select>
-      </label>
-
-      <h2>Warna background (key)</h2>
-      <select id="keyMode" aria-label="Warna key">
-        <option value="auto">Otomatis (disarankan)</option>
-        <option value="green">Hijau #00FF00</option>
-        <option value="blue">Biru #0000FF</option>
-        <option value="magenta">Magenta #FF00FF</option>
-      </select>
-      <p id="keyWarn" class="warn" hidden></p>
 
       <!-- Stays visible at the bottom of the panel, even on small screens -->
       <div class="download-bar">
-        <button id="download" class="primary">Download MP4</button>
+        <h2 class="step"><span class="num">4</span> Download</h2>
+        <button id="download" class="primary" title="Download MP4 (D)">
+          <span class="progress-fill" id="progressBar"></span>
+          <span class="btn-label" id="downloadLabel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+            Download MP4
+          </span>
+        </button>
         <button id="downloadPng" class="ghost" title="Gambar diam, background transparan">Download PNG (gambar diam)</button>
-        <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
         <p id="status" class="status" aria-live="polite"></p>
       </div>
     </section>
@@ -125,6 +212,35 @@
     Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC) &amp;
     <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT).
   </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="shortcuts" class="dialog">
+    <h3>Shortcut keyboard</h3>
+    <ul class="keys">
+      <li><kbd>Spasi</kbd> Play / pause</li>
+      <li><kbd>←</kbd> <kbd>→</kbd> Mundur / maju 1 frame</li>
+      <li><kbd>R</kbd> Ulang dari awal</li>
+      <li><kbd>/</kbd> Cari ikon</li>
+      <li><kbd>D</kbd> Download MP4</li>
+      <li><kbd>P</kbd> Download PNG</li>
+      <li><kbd>S</kbd> Simpan / buang ikon dari folder</li>
+    </ul>
+    <form method="dialog"><button class="primary">Oke</button></form>
+  </dialog>
+
+  <!-- Small question box used by the folder buttons (name, confirm, info) -->
+  <dialog id="ask" class="dialog">
+    <form method="dialog" id="askForm">
+      <h3 id="askTitle"></h3>
+      <div id="askText" class="ask-text"></div>
+      <input id="askInput" type="text" maxlength="40" autocomplete="off" />
+      <div class="dialog-actions">
+        <button value="ok" class="primary" id="askOk">OK</button>
+        <button value="cancel" class="ghost" id="askCancel" formnovalidate>Batal</button>
+      </div>
+    </form>
+  </dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>
