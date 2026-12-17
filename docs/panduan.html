@@ -400,7 +400,7 @@ footer{font-size:14px;color:var(--muted)}
     <div class="steps" style="counter-reset:s">
       <div class="step">
         <div class="txt"><h3>Pilih ikon</h3>
-          <p>Tab <b>Outline</b> = ikon garis. Tab <b>Solid</b> = ikon padat. Cari pakai <b>bahasa Inggris</b>: <code>check</code>, <code>arrow</code>, <code>star</code>, <code>gift</code>.</p>
+          <p>Tab <b>Outline</b> = ikon garis. Tab <b>Solid</b> = ikon padat. Cari pakai <b>bahasa Inggris</b> (<code>check</code>, <code>arrow</code>, <code>star</code>) atau Indonesia (<code>centang</code>, <code>panah</code>, <code>hadiah</code>).</p>
           <p class="note">Bingung? Buka daftar <b>★ Populer untuk Ads</b>. Isinya ikon yang paling sering dipakai di DR ads.</p></div>
         <div class="vis"><div class="sw3"><div>check</div><div>arrow-right</div><div>star</div><div>gift</div><div>shopping-cart</div></div></div>
       </div>
@@ -544,14 +544,15 @@ footer{font-size:14px;color:var(--muted)}
 {
   // Numbered pins on the app screenshot: [x%, y%, title, explanation]
   const pins = [
-    [6, 13, "Jenis ikon", "Outline (garis), Solid (padat), atau Tempel JSON dari Claude."],
-    [6, 19.5, "Cari ikon", "Ketik dalam bahasa Inggris: check, arrow, star."],
-    [10.5, 31, "Pilih ikon", "Klik salah satu ikon. Yang dipilih ada garis merahnya."],
-    [32.5, 13, "Preview", "Persis seperti hasil download."],
-    [75, 13, "Animasi", "Klik untuk ganti gerakan."],
-    [75, 70, "Warna", "Klik kotak warna, atau ketik kode warna."],
-    [75, 81, "Download", "MP4 untuk animasi, PNG untuk gambar diam."],
-    [30, 88, "Warna Chroma Key", "Warna yang harus dipilih di CapCut."],
+    [3, 17, "Jenis ikon", "Outline (garis), Solid (padat), atau Tempel JSON dari Claude."],
+    [3, 24, "Cari ikon", "Ketik bahasa Inggris atau Indonesia: check, centang, panah, star."],
+    [3, 37.5, "Pilih ikon", "Klik salah satu ikon. Yang dipilih ada garis merahnya."],
+    [33, 21, "Preview", "Persis seperti hasil download."],
+    [55.5, 13, "Cek hasil", "Klik Hasil di CapCut untuk lihat ikon tanpa background hijau."],
+    [75.5, 25, "Animasi", "Tiap kotak menunjukkan gerakannya. Klik untuk ganti."],
+    [75.5, 58, "Warna", "Klik kotak warna, atau ketik kode warna."],
+    [75.5, 80, "Download", "MP4 untuk animasi, PNG untuk gambar diam."],
+    [30, 89, "Warna Chroma Key", "Warna yang harus dipilih di CapCut."],
   ];
   document.getElementById("shot").insertAdjacentHTML("beforeend",
     pins.map((p, i) => `<span class="pin" style="left:${p[0]}%;top:${p[1]}%">${i + 1}</span>`).join(""));

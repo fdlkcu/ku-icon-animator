@@ -28,6 +28,12 @@ python3 from Apple's free Command Line Developer Tools). Both start a small loca
 JSON block Claude replies with, open the **Tempel JSON** tab, paste, click **Pakai JSON**. If the app
 rejects it, the error list can be pasted back to Claude to fix.
 
+**Handy extras in the app:** each animation button shows a small live preview of the move;
+"Hasil di CapCut" above the preview shows the icon without the key colour (roughly how it looks after
+Chroma Key); search also understands common Indonesian words (centang, panah, keranjang…); the last
+used settings and icon are remembered in the browser ("↺ Reset pengaturan" restores the defaults);
+keyboard shortcuts: Space play/pause, ←/→ step a frame, R replay, / search, D download MP4, P download PNG.
+
 **Download PNG** gives a still image of the finished icon (no animation) on a transparent
 background, 1024×1024. CapCut keeps PNG transparency for single images, so no Chroma Key needed.
 
@@ -68,6 +74,9 @@ and to the instructions file.
 
 **Change the quick colour buttons.** Edit the `SWATCHES` list at the top of `js/app.js`
 (for example to the client's brand colours).
+
+**Teach search a new Indonesian word.** Add a line to the `SYNONYMS` list near the top of `js/app.js`,
+for example `dompet: ["wallet"],` (the English word is matched against icon names and tags).
 
 **Add icons to "Populer untuk Ads".** Edit the `POPULAR` lists at the top of `js/app.js`
 (use the icon names shown under each icon in the app).
