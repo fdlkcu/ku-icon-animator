@@ -10,6 +10,9 @@ import { prepareIcon, renderFrame, VIDEO_SIZE } from "./render.js";
 import { KEY_COLORS, clashes, suggestKey } from "./keycolor.js";
 import { exportMp4, hasFastEncoder } from "./export.js";
 import { validateSpec } from "./validate.js";
+import {
+  cleanFolder, loadMyFolders, saveMyFolders, loadTeamFolders, newId, uniqueName, folderJson, folderFileName, LIMITS,
+} from "./folders.js";
 
 // ---------- Popular icons for ads, shown first ----------
 const POPULAR = {
@@ -62,6 +65,7 @@ const SYNONYMS = {
 
 const PAGE = 240; // icons shown before "Tampilkan lebih banyak"
 const STORE_KEY = "ku-icon-animator:v1"; // last used settings, kept in this browser
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---------- State ----------
 const params = new URLSearchParams(location.search);
@@ -83,6 +87,7 @@ const state = {
   extraColors: [], // fixed colours inside a pasted SVG, also checked against the key colour
 };
 let savedIconName = null;
+let activeFolderId = null; // the folder new icons are saved to (and whose brand colours are shown)
 const libraries = {}; // lib -> array of icons, loaded on demand
 let prepared = null; // icon prepared for rendering
 let thumb = ""; // small SVG of the current icon (header + animation buttons)
@@ -109,6 +114,7 @@ function loadSaved() {
     state.reverseDraw = Boolean(s.reverseDraw);
     if (["auto", ...KEY_COLORS.map((k) => k.id)].includes(s.keyMode)) state.keyMode = s.keyMode;
     savedIconName = typeof s.icon === "string" ? s.icon : null;
+    if (typeof s.folder === "string") activeFolderId = s.folder;
   } catch {
     /* private mode or broken data: just use the defaults */
   }
@@ -132,6 +138,7 @@ function save() {
         strokeWidth: state.strokeWidth,
         reverseDraw: state.reverseDraw,
         keyMode: state.keyMode,
+        folder: activeFolderId,
       })
     );
   } catch {
@@ -252,7 +259,7 @@ function searchTerms(q) {
 }
 
 function filteredIcons() {
-  const list = libraries[state.lib] || [];
+  const list = libraries[gridLib] || [];
   const q = $("search").value.trim().toLowerCase();
   const cat = $("category").value;
   if (q) {
@@ -273,20 +280,23 @@ function filteredIcons() {
       .map(([, i]) => i);
   }
   if (cat === "__popular") {
-    return POPULAR[state.lib].map((n) => list.find((i) => i.n === n)).filter(Boolean);
+    return POPULAR[gridLib].map((n) => list.find((i) => i.n === n)).filter(Boolean);
   }
   return cat ? list.filter((i) => i.c.includes(cat)) : list;
 }
 
+let gridLib = "lucide"; // which library the browse grid shows (state.lib can differ after picking from a folder)
 function renderGrid() {
   const icons = filteredIcons();
+  const folder = activeFolder();
+  const inFolder = (n) => folder && folder.icons.some((x) => x.lib === gridLib && x.n === n);
   const grid = $("grid");
   grid.innerHTML = icons
     .slice(0, shown)
     .map(
       (i) =>
-        `<button class="icon${state.icon && state.icon.n === i.n ? " selected" : ""}" data-name="${i.n}" title="${i.n}">` +
-        thumbSvg(state.lib, i.b) +
+        `<button class="icon${state.icon && state.icon.n === i.n && state.lib === gridLib ? " selected" : ""}${inFolder(i.n) ? " in-folder" : ""}" data-name="${i.n}" title="${i.n}">` +
+        thumbSvg(gridLib, i.b) +
         `<span>${i.n}</span></button>`
     )
     .join("");
@@ -303,18 +313,22 @@ function renderGrid() {
       `<p style="margin:10px 0 0">Tetap nggak ada? Pakai tab <b>Tempel JSON</b>.</p></div>`;
   }
   $("more").hidden = icons.length <= shown;
-  const total = (libraries[state.lib] || []).length;
+  const total = (libraries[gridLib] || []).length;
   $("count").textContent = $("search").value.trim()
     ? `${icons.length} hasil`
     : icons.length === total ? `${total} ikon` : `${icons.length} dari ${total}`;
 }
 
-function selectIcon(icon) {
+function selectIcon(icon, lib = state.lib) {
   if (!icon) return;
+  state.lib = lib;
+  $("strokeRow").hidden = lib !== "lucide";
   state.icon = icon;
-  prepared = prepareIcon({ lib: state.lib, name: icon.n, body: icon.b });
-  thumb = thumbSvg(state.lib, icon.b);
-  for (const el of $("grid").querySelectorAll(".icon")) el.classList.toggle("selected", el.dataset.name === icon.n);
+  prepared = prepareIcon({ lib, name: icon.n, body: icon.b });
+  thumb = thumbSvg(lib, icon.b);
+  for (const el of $("grid").querySelectorAll(".icon")) el.classList.toggle("selected", el.dataset.name === icon.n && gridLib === lib);
+  for (const el of $("fgrid").querySelectorAll(".icon")) el.classList.toggle("selected", el.dataset.name === icon.n && el.dataset.lib === lib);
+  updateSaveBtn();
   refreshPresets();
   updateNow();
   save();
@@ -326,8 +340,9 @@ function showTab(tab) {
     t.classList.toggle("active", t.dataset.lib === tab);
     t.setAttribute("aria-selected", t.dataset.lib === tab);
   }
-  $("browse").hidden = tab === "paste";
+  $("browse").hidden = tab === "paste" || tab === "folders";
   $("paste").hidden = tab !== "paste";
+  $("folders").hidden = tab !== "folders";
 }
 
 async function switchLibrary(lib, preferName) {
@@ -336,22 +351,27 @@ async function switchLibrary(lib, preferName) {
     $("json").focus();
     return; // keep the current icon until a JSON is applied
   }
+  if (lib === "folders") {
+    renderFolders();
+    return; // keep the current icon until one in the folder is clicked
+  }
   const keepName = preferName || state.icon?.n;
-  state.lib = lib;
-  $("strokeRow").hidden = lib !== "lucide";
   const list = await loadLibrary(lib);
+  state.lib = lib;
+  gridLib = lib;
   fillCategories(list);
   shown = PAGE;
   renderGrid();
   // Keep the same icon when it exists in the other library too (check, star, heart…).
   const same = keepName && list.find((i) => i.n === keepName);
-  selectIcon(same || filteredIcons()[0] || list[0]);
+  selectIcon(same || filteredIcons()[0] || list[0], lib);
   updateKeyUi();
 }
 
 // ---------- Header above the preview ----------
 const LIB_LABEL = { lucide: "Outline", phosphor: "Solid", custom: "Dari JSON" };
 function updateNow() {
+  updateSaveBtn();
   $("nowIcon").innerHTML = thumb;
   $("nowIcon").style.color = state.colors.primary;
   $("nowName").textContent = state.icon ? state.icon.n : "–";
@@ -593,10 +613,20 @@ async function downloadPng() {
 
 // ---------- Colours ----------
 function renderSwatches() {
-  $("swatches").innerHTML = SWATCHES.map(
-    (c) =>
-      `<button class="sw${c === state.colors.primary ? " active" : ""}" data-color="${c}" style="background:${c}" title="${c}" aria-label="Warna ${c}"></button>`
-  ).join("");
+  const folder = activeFolder();
+  const brand = folder && folder.colors.length ? folder.colors : null;
+  $("swatchLabel").hidden = !brand;
+  if (brand) $("swatchLabel").innerHTML = `Warna brand <b>${esc(folder.name)}</b>`;
+  $("swatches").innerHTML =
+    (brand || SWATCHES)
+      .map(
+        (c) =>
+          `<button class="sw${c === state.colors.primary ? " active" : ""}" data-color="${c}" style="background:${c}" title="${c}" aria-label="Warna ${c}"></button>`
+      )
+      .join("") +
+    (folder && !folder.team && folder.colors.length < LIMITS.colors && !folder.colors.includes(state.colors.primary)
+      ? `<button class="add-color" data-add-brand title="Simpan warna ini sebagai warna brand ${esc(folder.name)}">+ brand</button>`
+      : "");
 }
 
 function setColor(hex) {
@@ -608,11 +638,338 @@ function setColor(hex) {
   $("color").value = hex.toLowerCase();
   $("colorHex").value = hex.toUpperCase();
   renderSwatches();
+  if (!$("folders").hidden && activeFolder() && !activeFolder().team) renderFolders();
   updateKeyUi();
   updateNow();
   save();
   drawCurrent();
 }
+
+
+// ---------- Folders (per client) ----------
+// See js/folders.js for the format. "Folder saya" is kept in this browser, "Folder tim" comes from folders/.
+let myFolders = loadMyFolders();
+let teamFolders = [];
+
+function allFolders() {
+  return [...myFolders, ...teamFolders];
+}
+function activeFolder() {
+  return allFolders().find((f) => f.id === activeFolderId) || null;
+}
+function storeMine() {
+  if (!saveMyFolders(myFolders)) toast("Browser menolak menyimpan folder (mode private / penyimpanan penuh).", "err");
+}
+
+// Small question box. Returns the typed text (input mode), true (confirm), or null when cancelled.
+function ask({ title, html = "", input = null, ok = "OK", cancel = "Batal", danger = false }) {
+  const dlg = $("ask");
+  $("askTitle").textContent = title;
+  $("askText").innerHTML = html;
+  $("askInput").hidden = input === null;
+  $("askInput").value = input ?? "";
+  $("askOk").textContent = ok;
+  $("askOk").classList.toggle("danger", danger);
+  $("askCancel").hidden = cancel === null;
+  $("askCancel").textContent = cancel || "";
+  dlg.returnValue = "";
+  dlg.showModal();
+  if (input !== null) $("askInput").select();
+  return new Promise((resolve) => {
+    dlg.addEventListener(
+      "close",
+      () => {
+        if (dlg.returnValue !== "ok") return resolve(null);
+        resolve(input === null ? true : $("askInput").value.trim().replace(/\s+/g, " ").slice(0, LIMITS.name));
+      },
+      { once: true }
+    );
+  });
+}
+
+async function createFolder() {
+  const name = await ask({
+    title: "Folder baru",
+    html: "Misalnya nama klien. Ikon yang sering dipakai klien itu bisa disimpan di sini, lengkap dengan warna brand-nya.",
+    input: "",
+    ok: "Bikin folder",
+  });
+  if (!name) return null;
+  const folder = { id: newId(), name: uniqueName(name, myFolders), colors: [], icons: [] };
+  myFolders.push(folder);
+  storeMine();
+  setActiveFolder(folder.id);
+  toast(`Folder "${folder.name}" dibuat. Klik ☆ Simpan di atas preview untuk menambah ikon.`);
+  return folder;
+}
+
+function setActiveFolder(id) {
+  activeFolderId = id;
+  save();
+  refreshFolderUi();
+}
+
+// Everything that depends on the folders.
+function refreshFolderUi() {
+  renderFolderSelect();
+  if (!$("folders").hidden) renderFolders();
+  if (!$("browse").hidden) renderGrid();
+  renderSwatches();
+  updateSaveBtn();
+}
+
+function renderFolderSelect() {
+  const opt = (f) => `<option value="${esc(f.id)}"${f.id === activeFolderId ? " selected" : ""}>${esc(f.name)} (${f.icons.length})</option>`;
+  $("folderSel").innerHTML =
+    (activeFolderId ? "" : `<option value="" selected>Pilih folder…</option>`) +
+    (myFolders.length ? `<optgroup label="Folder saya">${myFolders.map(opt).join("")}</optgroup>` : "") +
+    (teamFolders.length ? `<optgroup label="Folder tim (dari admin)">${teamFolders.map(opt).join("")}</optgroup>` : "") +
+    (activeFolderId ? `<option value="">— Tanpa folder —</option>` : "");
+}
+
+async function renderFolders() {
+  const folder = activeFolder();
+  const info = $("folderInfo");
+  const grid = $("fgrid");
+  if (!folder) {
+    info.innerHTML = "";
+    grid.innerHTML =
+      `<div class="empty"><b>${myFolders.length || teamFolders.length ? "Pilih folder di atas" : "Belum ada folder"}</b><br>` +
+      `Bikin folder untuk tiap klien, lalu simpan ikon yang sering dipakai klien itu. ` +
+      `Warna brand-nya juga bisa disimpan.<br><button class="primary" data-new-folder>+ Bikin folder</button></div>`;
+    return;
+  }
+  const colors = folder.colors
+    .map((c) =>
+      folder.team
+        ? `<button class="bc" data-color="${c}" style="background:${c}" title="${c}"></button>`
+        : `<button class="bc" data-color="${c}" style="background:${c}" title="${c} (klik untuk pakai)"><span class="x" data-rm-color="${c}" title="Buang warna">×</span></button>`
+    )
+    .join("");
+  info.innerHTML = folder.team
+    ? `<p class="muted">📌 Folder tim dari admin. Nggak bisa diubah, tapi bisa disalin ke Folder saya.</p>` +
+      (colors ? `<div class="lbl">Warna brand</div><div class="brand-row">${colors}</div>` : "") +
+      `<div class="folder-actions"><button class="link-btn" data-act="copy">⧉ Salin ke Folder saya</button>` +
+      `<button class="link-btn" data-act="export">⤓ Download file</button></div>`
+    : `<div class="lbl">Warna brand</div><div class="brand-row">${colors}` +
+      (folder.colors.length < LIMITS.colors && !folder.colors.includes(state.colors.primary)
+        ? `<button class="add-color" data-act="add-color" title="Simpan warna yang sedang dipakai (${state.colors.primary})">+ ${state.colors.primary}</button>`
+        : "") +
+      `</div><div class="folder-actions">` +
+      `<button class="link-btn" data-act="rename">✎ Ganti nama</button>` +
+      `<button class="link-btn" data-act="export" title="Backup, atau pindah ke komputer lain">⤓ Export</button>` +
+      `<button class="link-btn" data-act="publish" title="Minta admin publish folder ini untuk semua editor">📨 Kirim ke admin</button>` +
+      `<button class="link-btn danger" data-act="delete">🗑 Hapus</button></div>`;
+
+  if (!folder.icons.length) {
+    grid.innerHTML =
+      `<div class="empty"><b>Folder masih kosong</b><br>Pilih ikon di tab Outline atau Solid, atur animasi &amp; warnanya, ` +
+      `lalu klik <b>☆ Simpan</b> di atas preview (atau tekan S).</div>`;
+    return;
+  }
+  await Promise.all([...new Set(folder.icons.map((i) => i.lib))].map(loadLibrary));
+  grid.innerHTML = folder.icons
+    .map((f) => {
+      const icon = libraries[f.lib].find((i) => i.n === f.n);
+      const sel = state.icon && state.icon.n === f.n && state.lib === f.lib;
+      const tip = `${f.n} · ${LIB_LABEL[f.lib]}${f.preset ? " · " + getPreset(f.preset).label : ""}${f.color ? " · " + f.color : ""}`;
+      return (
+        `<button class="icon${sel ? " selected" : ""}${icon ? "" : " missing"}" data-lib="${f.lib}" data-name="${f.n}" title="${esc(icon ? tip : f.n + " (tidak ada di library)")}"` +
+        `${f.color ? ` style="color:${f.color}"` : ""}>` +
+        (icon ? thumbSvg(f.lib, icon.b) : `<svg viewBox="0 0 24 24"></svg>`) +
+        `<span>${f.n}</span>` +
+        (folder.team ? "" : `<span class="rm" data-rm role="button" title="Buang dari folder">×</span>`) +
+        `</button>`
+      );
+    })
+    .join("");
+}
+
+// Picks an icon from the folder, with the animation and colour it was saved with.
+function pickFromFolder(lib, name) {
+  const folder = activeFolder();
+  const saved = folder?.icons.find((i) => i.lib === lib && i.n === name);
+  const icon = libraries[lib]?.find((i) => i.n === name);
+  if (!saved || !icon) return;
+  if (saved.preset) state.preset = saved.preset;
+  selectIcon(icon, lib);
+  if (saved.color) setColor(saved.color);
+  setPlaying(true);
+  restart();
+}
+
+function isSaved() {
+  const folder = activeFolder();
+  return Boolean(folder && state.icon && folder.icons.some((i) => i.lib === state.lib && i.n === state.icon.n));
+}
+
+function updateSaveBtn() {
+  const btn = $("saveBtn");
+  const folder = activeFolder();
+  const custom = state.lib === "custom";
+  btn.hidden = custom; // pasted icons are not in a library, so they can't be kept in a folder
+  const saved = isSaved();
+  btn.classList.toggle("saved", saved);
+  btn.querySelector(".star").textContent = saved ? "★" : "☆";
+  $("saveLabel").textContent = saved
+    ? `Di ${folder.name}`
+    : folder && !folder.team
+      ? `Simpan ke ${folder.name}`
+      : "Simpan ke folder";
+  btn.title = saved ? `Klik untuk buang dari folder ${folder.name} (S)` : "Simpan ikon ini, dengan animasi & warnanya, ke folder (S)";
+}
+
+async function toggleSaved() {
+  if (!state.icon || state.lib === "custom") return;
+  let folder = activeFolder();
+  if (folder && folder.team) {
+    const go = await ask({
+      title: "Folder tim nggak bisa diubah",
+      html: `"${esc(folder.name)}" dikelola admin. Simpan ikon ini ke folder baru milikmu?`,
+      ok: "Bikin folder baru",
+    });
+    if (!go) return;
+    folder = null;
+  }
+  if (!folder) folder = await createFolder();
+  if (!folder) return;
+  const i = folder.icons.findIndex((x) => x.lib === state.lib && x.n === state.icon.n);
+  if (i >= 0) {
+    folder.icons.splice(i, 1);
+    toast(`Dibuang dari ${folder.name}.`);
+  } else {
+    if (folder.icons.length >= LIMITS.icons) return toast(`Folder sudah penuh (${LIMITS.icons} ikon).`, "err");
+    folder.icons.push({ lib: state.lib, n: state.icon.n, preset: state.preset, color: state.colors.primary });
+    toast(`★ Disimpan ke ${folder.name}, dengan animasi ${getPreset(state.preset).label} & warna ${state.colors.primary}.`);
+    $("saveBtn").classList.remove("pop");
+    void $("saveBtn").offsetWidth;
+    $("saveBtn").classList.add("pop");
+  }
+  storeMine();
+  refreshFolderUi();
+}
+
+function addBrandColor() {
+  const folder = activeFolder();
+  if (!folder || folder.team || folder.colors.includes(state.colors.primary)) return;
+  folder.colors.push(state.colors.primary);
+  storeMine();
+  refreshFolderUi();
+  toast(`Warna ${state.colors.primary} jadi warna brand ${folder.name}.`);
+}
+
+function downloadFolder(folder) {
+  saveBlob(new Blob([folderJson(folder)], { type: "application/json" }), folderFileName(folder));
+}
+
+async function folderAction(act) {
+  const folder = activeFolder();
+  if (!folder) return;
+  if (act === "add-color") addBrandColor();
+  else if (act === "rename") {
+    const name = await ask({ title: "Ganti nama folder", input: folder.name, ok: "Simpan" });
+    if (!name || name === folder.name) return;
+    folder.name = uniqueName(name, myFolders.filter((f) => f !== folder));
+    storeMine();
+    refreshFolderUi();
+  } else if (act === "delete") {
+    const yes = await ask({
+      title: `Hapus folder "${folder.name}"?`,
+      html: `${folder.icons.length} ikon di folder ini ikut hilang. Ikonnya sendiri tetap ada di library.<br>Tips: klik <b>Export</b> dulu kalau mau backup.`,
+      ok: "Hapus",
+      danger: true,
+    });
+    if (!yes) return;
+    myFolders = myFolders.filter((f) => f !== folder);
+    storeMine();
+    setActiveFolder(null);
+    toast(`Folder "${folder.name}" dihapus.`);
+  } else if (act === "export") {
+    downloadFolder(folder);
+    toast(`✓ ${folderFileName(folder)} ter-download. Simpan sebagai backup, atau buka di komputer lain lewat Import.`);
+  } else if (act === "publish") {
+    if (!folder.icons.length) return toast("Folder masih kosong. Simpan beberapa ikon dulu.", "err");
+    downloadFolder(folder);
+    await ask({
+      title: "Kirim ke admin",
+      html:
+        `<ol><li>File <code>${esc(folderFileName(folder))}</code> sudah ter-download (cek folder Downloads).</li>` +
+        `<li>Kirim file itu ke admin lewat Slack/WA, misalnya: <i>"Tolong publish folder ${esc(folder.name)}"</i>.</li>` +
+        `<li>Setelah dipublish, folder ini muncul di <b>Folder tim</b> untuk semua editor.</li></ol>`,
+      ok: "Oke",
+      cancel: null,
+    });
+  } else if (act === "copy") {
+    const copy = { id: newId(), name: uniqueName(folder.name, myFolders), colors: [...folder.colors], icons: folder.icons.map((i) => ({ ...i })) };
+    myFolders.push(copy);
+    storeMine();
+    setActiveFolder(copy.id);
+    toast(`Disalin ke Folder saya sebagai "${copy.name}".`);
+  }
+}
+
+async function importFolder(file) {
+  let result;
+  try {
+    if (file.size > 500_000) throw new Error("too big");
+    result = cleanFolder(JSON.parse(await file.text()));
+  } catch {
+    result = { ok: false, errors: ["File ini bukan file folder Ku Icon Animator (.json)."] };
+  }
+  if (!result.ok) {
+    await ask({
+      title: "File folder ditolak",
+      html: `<ul>${result.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`,
+      ok: "Oke",
+      cancel: null,
+    });
+    return;
+  }
+  const folder = { id: newId(), ...result.folder, name: uniqueName(result.folder.name, myFolders) };
+  myFolders.push(folder);
+  storeMine();
+  setActiveFolder(folder.id);
+  showTab("folders");
+  renderFolders();
+  toast(`✓ Folder "${folder.name}" di-import (${folder.icons.length} ikon).`);
+}
+
+$("folderSel").onchange = (e) => setActiveFolder(e.target.value || null);
+$("folderNew").onclick = createFolder;
+$("saveBtn").onclick = toggleSaved;
+$("folderImport").onclick = () => $("folderFile").click();
+$("folderFile").onchange = (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (file) importFolder(file);
+};
+$("folderInfo").onclick = (e) => {
+  const rm = e.target.closest("[data-rm-color]");
+  if (rm) {
+    const folder = activeFolder();
+    folder.colors = folder.colors.filter((c) => c !== rm.dataset.rmColor);
+    storeMine();
+    refreshFolderUi();
+    return;
+  }
+  const color = e.target.closest(".bc");
+  if (color) return setColor(color.dataset.color);
+  const act = e.target.closest("[data-act]");
+  if (act) folderAction(act.dataset.act);
+};
+$("fgrid").onclick = (e) => {
+  if (e.target.closest("[data-new-folder]")) return createFolder();
+  const btn = e.target.closest(".icon");
+  if (!btn) return;
+  if (e.target.closest("[data-rm]")) {
+    const folder = activeFolder();
+    folder.icons = folder.icons.filter((i) => !(i.lib === btn.dataset.lib && i.n === btn.dataset.name));
+    storeMine();
+    refreshFolderUi();
+    return;
+  }
+  pickFromFolder(btn.dataset.lib, btn.dataset.name);
+};
 
 // ---------- Wire up controls ----------
 for (const tab of document.querySelectorAll(".tab")) tab.onclick = () => switchLibrary(tab.dataset.lib);
@@ -650,7 +1007,7 @@ $("grid").onclick = (e) => {
     return;
   }
   const btn = e.target.closest(".icon");
-  if (btn) selectIcon(libraries[state.lib].find((i) => i.n === btn.dataset.name));
+  if (btn) selectIcon(libraries[gridLib].find((i) => i.n === btn.dataset.name), gridLib);
 };
 $("presets").onclick = (e) => {
   const btn = e.target.closest(".preset");
@@ -733,6 +1090,7 @@ $("download").onclick = download;
 $("downloadPng").onclick = downloadPng;
 $("applyJson").onclick = applyJson;
 $("swatches").onclick = (e) => {
+  if (e.target.closest("[data-add-brand]")) return addBrandColor();
   const btn = e.target.closest(".sw");
   if (btn) setColor(btn.dataset.color);
 };
@@ -751,7 +1109,7 @@ $("shortcutsBtn").onclick = () => $("shortcuts").showModal();
 document.addEventListener("keydown", (e) => {
   const t = e.target;
   const typing = t.matches("input[type=search], input[type=text], textarea, select");
-  if (typing || e.ctrlKey || e.metaKey || e.altKey || $("shortcuts").open) return;
+  if (typing || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
   const k = e.key.toLowerCase();
   if (k === " ") {
     e.preventDefault();
@@ -767,12 +1125,13 @@ document.addEventListener("keydown", (e) => {
     restart();
   } else if (k === "/") {
     e.preventDefault();
-    if (state.lib === "custom") switchLibrary("lucide");
-    else if ($("browse").hidden) showTab(state.lib);
+    if ($("browse").hidden || state.lib !== gridLib) switchLibrary(state.lib === "custom" ? "lucide" : state.lib);
     $("search").focus();
     $("search").select();
   } else if (k === "d") {
     download();
+  } else if (k === "s") {
+    toggleSaved();
   } else if (k === "p") {
     downloadPng();
   } else if (k === "?") {
@@ -800,4 +1159,10 @@ loadSaved();
 syncControls();
 checkEncoder();
 updateKeyUi();
+renderFolderSelect();
 switchLibrary(state.lib, savedIconName).then(() => requestAnimationFrame(tick));
+loadTeamFolders().then((list) => {
+  teamFolders = list;
+  if (activeFolderId && !activeFolder()) activeFolderId = null; // folder was removed meanwhile
+  refreshFolderUi();
+});

@@ -41,6 +41,7 @@
       <div class="tabs" role="tablist">
         <button class="tab active" data-lib="lucide" role="tab" title="Ikon garis (bisa animasi Gambar)">Outline</button>
         <button class="tab" data-lib="phosphor" role="tab" title="Ikon padat">Solid</button>
+        <button class="tab" data-lib="folders" role="tab" title="Folder ikon per klien">Folder</button>
         <button class="tab" data-lib="paste" role="tab" title="Ikon custom dari Claude Project">Tempel JSON</button>
       </div>
       <div id="browse" class="browse">
@@ -57,6 +58,18 @@
           <p class="empty">Memuat ikon…</p>
         </div>
         <button id="more" class="ghost" hidden>Tampilkan lebih banyak</button>
+      </div>
+      <div id="folders" class="folders" hidden>
+        <div class="folder-bar">
+          <select id="folderSel" aria-label="Pilih folder"></select>
+          <button id="folderNew" class="ghost" type="button" title="Bikin folder baru, misalnya satu per klien">+ Baru</button>
+        </div>
+        <div id="folderInfo" class="folder-info"></div>
+        <div id="fgrid" class="grid" aria-label="Ikon di folder"></div>
+        <div class="folder-foot">
+          <button id="folderImport" class="link-btn" type="button" title="Buka file folder (.json) dari backup atau dari editor lain">⤒ Import file folder</button>
+          <input id="folderFile" type="file" accept=".json,application/json" hidden />
+        </div>
       </div>
       <div id="paste" class="paste" hidden>
         <div class="paste-help">
@@ -83,9 +96,14 @@
             <span id="nowMeta" class="now-meta"></span>
           </div>
         </div>
+        <div class="head-actions">
+        <button id="saveBtn" class="save-btn" type="button" title="Simpan ikon ini (dengan animasi &amp; warnanya) ke folder">
+          <span class="star" aria-hidden="true">☆</span><span id="saveLabel">Simpan</span>
+        </button>
         <div class="seg seg-sm" id="bgMode" role="radiogroup" aria-label="Background preview">
           <button type="button" data-bg="key" class="active" role="radio" aria-checked="true" title="Seperti file MP4 yang di-download">Green screen</button>
           <button type="button" data-bg="clear" role="radio" aria-checked="false" title="Kira-kira hasil setelah Chroma Key di CapCut">Hasil di CapCut</button>
+        </div>
         </div>
       </div>
       <div class="preview-wrap">
@@ -132,6 +150,7 @@
               <input id="colorHex" type="text" value="#FF3B5C" maxlength="7" class="mono" aria-label="Kode warna" />
             </span>
           </label>
+          <div id="swatchLabel" class="swatch-label" hidden></div>
           <div id="swatches" class="swatches" aria-label="Warna cepat"></div>
         </div>
         <div class="field">
@@ -205,8 +224,22 @@
       <li><kbd>/</kbd> Cari ikon</li>
       <li><kbd>D</kbd> Download MP4</li>
       <li><kbd>P</kbd> Download PNG</li>
+      <li><kbd>S</kbd> Simpan / buang ikon dari folder</li>
     </ul>
     <form method="dialog"><button class="primary">Oke</button></form>
+  </dialog>
+
+  <!-- Small question box used by the folder buttons (name, confirm, info) -->
+  <dialog id="ask" class="dialog">
+    <form method="dialog" id="askForm">
+      <h3 id="askTitle"></h3>
+      <div id="askText" class="ask-text"></div>
+      <input id="askInput" type="text" maxlength="40" autocomplete="off" />
+      <div class="dialog-actions">
+        <button value="ok" class="primary" id="askOk">OK</button>
+        <button value="cancel" class="ghost" id="askCancel" formnovalidate>Batal</button>
+      </div>
+    </form>
   </dialog>
 
   <script type="module" src="js/app.js"></script>

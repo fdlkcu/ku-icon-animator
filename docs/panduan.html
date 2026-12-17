@@ -447,6 +447,42 @@ footer{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
+<!-- ============ FOLDER PER KLIEN ============ -->
+<section class="band" id="folder">
+  <div class="wrap">
+    <h2>Folder per klien</h2>
+    <p class="lead">Pegang klien yang sering pakai ikon yang sama? Simpan ikon-ikonnya di satu folder, lengkap dengan animasi, warna, dan warna brand klien.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Bikin &amp; isi folder</h3>
+        <ol>
+          <li>Pilih ikon, atur animasi dan warnanya.</li>
+          <li>Klik <b>☆ Simpan</b> di atas preview (atau tekan <b>S</b>). Belum punya folder? Ketik nama klien, folder langsung dibuat.</li>
+          <li>Buka tab <b>Folder</b> untuk lihat isinya. Klik ikon di folder: animasi dan warnanya ikut terpakai.</li>
+          <li>Klik <b>+ #warna</b> di bagian Warna brand untuk menyimpan warna klien. Tombol warna cepat otomatis jadi warna brand klien itu.</li>
+        </ol>
+        <img src="img/folder.png" alt="Tab Folder berisi ikon klien dengan warna brand" style="border-radius:10px;margin-top:12px;border:1px solid var(--line)" loading="lazy">
+        <p class="note">Folder tersimpan di browser komputer kamu. Ganti laptop/browser atau hapus data browser = folder hilang. Klik <b>⤓ Export</b> untuk backup, lalu <b>⤒ Import file folder</b> di komputer lain.</p>
+      </div>
+      <div class="card">
+        <h3>Bagikan ke semua editor</h3>
+        <ol>
+          <li>Di tab <b>Folder</b>, klik <b>📨 Kirim ke admin</b>. File folder (misalnya <code>klien-a.json</code>) ter-download.</li>
+          <li>Kirim file itu ke admin lewat Slack/WA.</li>
+          <li>Setelah admin publish, folder muncul di bagian <b>Folder tim (dari admin)</b> untuk semua editor.</li>
+        </ol>
+        <p class="note">Folder tim nggak bisa diubah langsung. Mau ubah? Klik <b>⧉ Salin ke Folder saya</b>, edit, lalu kirim lagi ke admin.</p>
+        <h3 style="margin-top:22px">Untuk admin: cara publish</h3>
+        <ol>
+          <li>Taruh file dari editor di folder <code>folders/</code> di GitHub (tombol <b>Add file → Upload files</b>).</li>
+          <li>Buka <code>folders/index.json</code>, klik <b>pensil ✎</b>, tambahkan nama filenya:<br><code>{ "folders": ["klien-a.json"] }</code></li>
+          <li>Klik <b>Commit changes</b>. Sekitar 1 menit kemudian folder muncul untuk semua editor (setelah refresh).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 3. CAPCUT ============ -->
 <section class="band" id="capcut">
   <div class="wrap">
